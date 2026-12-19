@@ -1,0 +1,7493 @@
+/* ==========================================================================
+   ESTILOS DE MUNDOS INTERACTIVOS — ETERNIA
+   Módulo 03 (GALAXIA) + Módulo 04 (JARDÍN ETERNO)
+   ========================================================================== */
+
+   .world-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 1.8rem;
+  }
+  
+  .world-progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    background: rgba(168, 139, 255, 0.14);
+    border: 1px solid var(--glass-border-glow);
+    font-size: 0.85rem;
+    color: var(--color-gold);
+    margin-top: 0.75rem;
+  }
+  
+  .galaxy-complete-banner {
+    background: linear-gradient(135deg, rgba(232, 209, 155, 0.16), rgba(168, 139, 255, 0.18));
+    border: 1px solid var(--color-gold);
+    border-radius: 20px;
+    padding: 1.4rem 1.8rem;
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2rem;
+    box-shadow: var(--glow-gold);
+    animation: fadeUpSlow 0.7s ease forwards;
+  }
+  
+  .galaxy-complete-banner h4 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-gold);
+    margin-bottom: 0.35rem;
+  }
+  
+  /* ==========================================================================
+     MÓDULO 03: GALAXIA
+     ========================================================================== */
+  .galaxy-arena {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 25% 30%, rgba(168, 139, 255, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 78% 68%, rgba(243, 165, 213, 0.15) 0%, transparent 48%),
+      radial-gradient(circle at 50% 50%, rgba(21, 16, 39, 0.85) 0%, rgba(8, 8, 23, 0.94) 100%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65), 0 20px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  
+  .galaxy-orbit-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+  
+  .celestial-body {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    z-index: 4;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 0.4rem;
+  }
+  
+  .celestial-body:hover,
+  .celestial-body:focus-visible {
+    transform: translate(-50%, -50%) scale(1.14);
+    outline: none;
+    z-index: 10;
+  }
+  
+  .celestial-sphere {
+    position: relative;
+    border-radius: 50%;
+    transition: box-shadow 0.4s ease, filter 0.4s ease;
+  }
+  
+  .celestial-label {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-white);
+    background: rgba(8, 8, 23, 0.72);
+    border: 1px solid var(--glass-border);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    transition: var(--transition-smooth);
+  }
+  
+  .celestial-body.explored .celestial-label {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  
+  .celestial-body.explored .celestial-sphere::after {
+    content: '✦';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 0.85rem;
+    color: var(--color-gold);
+    text-shadow: 0 0 8px var(--color-gold);
+  }
+  
+  .astro-serenity {
+    width: 74px;
+    height: 74px;
+    background: radial-gradient(circle at 30% 30%, #b8e8ff, #5c7cfa 58%, #1d1b4b);
+    box-shadow: 0 0 30px rgba(141, 220, 255, 0.5);
+    animation: floatCard 5.5s ease-in-out infinite;
+  }
+  
+  .astro-aurora {
+    width: 82px;
+    height: 82px;
+    background: radial-gradient(circle at 32% 28%, #ffd1ec, #d66ba0 55%, #3b1847);
+    box-shadow: 0 0 32px rgba(243, 165, 213, 0.55);
+    animation: floatCard 6.5s ease-in-out infinite 0.7s;
+  }
+  
+  .astro-aurora::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 126px;
+    height: 28px;
+    border: 2px solid rgba(255, 245, 255, 0.65);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+  }
+  
+  .astro-aether {
+    width: 68px;
+    height: 68px;
+    background: radial-gradient(circle at 30% 30%, #e5d4ff, #8c52ff 60%, #24114d);
+    box-shadow: 0 0 28px rgba(168, 139, 255, 0.55);
+    animation: floatCard 5.8s ease-in-out infinite 1.2s;
+  }
+  
+  .astro-solaris {
+    width: 78px;
+    height: 78px;
+    background: radial-gradient(circle at 35% 35%, #fff8d6, #e8d19b 55%, #755320);
+    box-shadow: 0 0 34px rgba(232, 209, 155, 0.6);
+    animation: floatCard 6.2s ease-in-out infinite 0.4s;
+  }
+  
+  .astro-star-guide {
+    width: 46px;
+    height: 46px;
+    background: radial-gradient(circle, #ffffff 10%, var(--color-blue) 45%, transparent 72%);
+    box-shadow: 0 0 25px #8DDCFF, 0 0 45px #A88BFF;
+    animation: pulseGlow 3.2s ease-in-out infinite;
+  }
+  
+  .astro-secret-relic {
+    width: 38px;
+    height: 38px;
+    background: radial-gradient(circle at 35% 35%, #FFF5FF, #F3A5D5 55%, rgba(168, 139, 255, 0.3));
+    box-shadow: 0 0 18px rgba(243, 165, 213, 0.45);
+    opacity: 0.68;
+    animation: pulseGlow 4.5s ease-in-out infinite;
+  }
+  
+  .astro-secret-relic:hover,
+  .celestial-body.explored .astro-secret-relic {
+    opacity: 1;
+  }
+  
+  /* ==========================================================================
+     MÓDULO 04: JARDÍN ETERNO
+     ========================================================================== */
+  .garden-sanctuary {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 50% 15%, rgba(141, 220, 255, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(168, 139, 255, 0.22) 0%, rgba(11, 14, 34, 0.96) 70%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 -30px 60px rgba(8, 8, 23, 0.85), 0 20px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    padding: 2.5rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-bottom: 2rem;
+    transition: box-shadow 1s ease, border-color 1s ease;
+  }
+  
+  .garden-sanctuary.full-bloom {
+    border-color: rgba(243, 165, 213, 0.65);
+    box-shadow: inset 0 0 70px rgba(243, 165, 213, 0.2), 0 0 40px rgba(168, 139, 255, 0.35);
+  }
+  
+  .garden-aurora {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(243, 165, 213, 0.22), rgba(141, 220, 255, 0.12), transparent);
+    opacity: 0;
+    transition: opacity 1.4s ease;
+    pointer-events: none;
+  }
+  
+  .garden-sanctuary.full-bloom .garden-aurora {
+    opacity: 1;
+  }
+  
+  .garden-meadow {
+    position: absolute;
+    bottom: 0;
+    left: -5%;
+    right: -5%;
+    height: 95px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(92, 68, 158, 0.45) 0%, rgba(15, 19, 44, 0.95) 75%);
+    border-top: 1px solid rgba(168, 139, 255, 0.2);
+    pointer-events: none;
+  }
+  
+  .fireflies-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  
+  .firefly {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    box-shadow: 0 0 10px var(--color-gold), 0 0 18px #FFF5FF;
+    animation: fireflyFloat 5s ease-in-out infinite alternate;
+  }
+  
+  @keyframes fireflyFloat {
+    0% {
+      transform: translate(0, 0) scale(0.7);
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(18px, -24px) scale(1.2);
+      opacity: 0.4;
+    }
+  }
+  
+  .butterfly {
+    position: absolute;
+    font-size: 1.35rem;
+    filter: drop-shadow(0 0 10px rgba(243, 165, 213, 0.85));
+    pointer-events: none;
+    z-index: 3;
+  }
+  
+  .butterfly-1 {
+    top: 22%;
+    left: 16%;
+    animation: butterflyPath1 11s ease-in-out infinite alternate;
+  }
+  
+  .butterfly-2 {
+    top: 30%;
+    right: 18%;
+    animation: butterflyPath2 13s ease-in-out infinite alternate;
+  }
+  
+  .butterfly-3 {
+    top: 16%;
+    left: 50%;
+    animation: butterflyPath1 9s ease-in-out infinite alternate-reverse;
+  }
+  
+  @keyframes butterflyPath1 {
+    0% { transform: translate(0, 0) rotate(-8deg); }
+    50% { transform: translate(45px, -22px) rotate(10deg); }
+    100% { transform: translate(90px, 12px) rotate(-5deg); }
+  }
+  
+  @keyframes butterflyPath2 {
+    0% { transform: translate(0, 0) rotate(8deg); }
+    50% { transform: translate(-50px, -28px) rotate(-12deg); }
+    100% { transform: translate(-85px, 10px) rotate(6deg); }
+  }
+  
+  .flowers-field {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 1.2rem;
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 3.5rem;
+  }
+  
+  .magic-flower-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    transition: transform 0.4s ease;
+    padding: 0.5rem;
+  }
+  
+  .magic-flower-btn:hover,
+  .magic-flower-btn:focus-visible {
+    transform: translateY(-6px);
+    outline: none;
+  }
+  
+  .flower-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: bottom center;
+    animation: gentleWind 4.8s ease-in-out infinite;
+  }
+  
+  .magic-flower-btn:nth-child(even) .flower-visual {
+    animation-delay: 1.1s;
+  }
+  
+  @keyframes gentleWind {
+    0%, 100% { transform: rotate(-2.5deg); }
+    50% { transform: rotate(2.5deg); }
+  }
+  
+  .flower-head {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  .magic-flower-btn.bud .flower-head {
+    transform: scale(0.58);
+  }
+  
+  .magic-flower-btn.bud .petal {
+    opacity: 0.45;
+    transform: rotate(var(--deg)) translateY(-4px) scale(0.65);
+  }
+  
+  .magic-flower-btn.bloomed .flower-head {
+    transform: scale(1.12);
+  }
+  
+  .petal {
+    position: absolute;
+    width: 24px;
+    height: 34px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 30%, #FFF5FF, var(--flower-accent));
+    box-shadow: 0 0 14px var(--flower-accent);
+    transition: all 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  .p1 { --deg: 0deg; transform: rotate(0deg) translateY(-14px); }
+  .p2 { --deg: 72deg; transform: rotate(72deg) translateY(-14px); }
+  .p3 { --deg: 144deg; transform: rotate(144deg) translateY(-14px); }
+  .p4 { --deg: 216deg; transform: rotate(216deg) translateY(-14px); }
+  .p5 { --deg: 288deg; transform: rotate(288deg) translateY(-14px); }
+  
+  .flower-core {
+    position: relative;
+    z-index: 2;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF5FF, var(--color-gold));
+    box-shadow: 0 0 12px var(--color-gold);
+  }
+  
+  .flower-stem {
+    position: relative;
+    width: 3px;
+    height: 54px;
+    background: linear-gradient(to bottom, var(--flower-accent), rgba(141, 220, 255, 0.3));
+    border-radius: 3px;
+    margin-top: -6px;
+  }
+  
+  .leaf {
+    position: absolute;
+    width: 14px;
+    height: 8px;
+    background: rgba(141, 220, 255, 0.45);
+    border-radius: 50% 0 50% 0;
+  }
+  
+  .leaf-left {
+    top: 22px;
+    left: -13px;
+    transform: rotate(-18deg);
+  }
+  
+  .leaf-right {
+    top: 30px;
+    right: -13px;
+    transform: scaleX(-1) rotate(-18deg);
+  }
+  
+  .flower-tag {
+    font-size: 0.76rem;
+    color: rgba(255, 245, 255, 0.82);
+    background: rgba(8, 8, 23, 0.72);
+    border: 1px solid var(--glass-border);
+    padding: 0.24rem 0.75rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+    transition: var(--transition-smooth);
+  }
+  
+  .magic-flower-btn.bloomed .flower-tag {
+    border-color: var(--flower-accent);
+    color: var(--color-white);
+    box-shadow: 0 0 12px rgba(243, 165, 213, 0.3);
+  }
+  
+  @media (max-width: 640px) {
+    .galaxy-arena { min-height: 580px; }
+    .astro-serenity { width: 58px; height: 58px; }
+    .astro-aurora { width: 64px; height: 64px; }
+    .astro-aurora::before { width: 98px; height: 22px; }
+    .astro-aether { width: 54px; height: 54px; }
+    .astro-solaris { width: 62px; height: 62px; }
+    .celestial-label { font-size: 0.72rem; padding: 0.2rem 0.55rem; }
+  
+    .flowers-field {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 0.8rem;
+    }
+    .flower-head { width: 54px; height: 54px; }
+    .flower-stem { height: 42px; }
+  }
+
+  /* ==========================================================================
+   ETAPA 4: MÓDULO 05 (RECUERDOS — POLAROIDS Y LÍNEA TEMPORAL)
+   ========================================================================== */
+.memories-section {
+    max-width: 980px;
+    margin: 0 auto 3.2rem;
+  }
+  
+  .subsection-heading {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    color: var(--color-gold);
+    text-align: center;
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.05em;
+  }
+  
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 0.5rem;
+  }
+  
+  .polaroid-card {
+    background: linear-gradient(170deg, rgba(255, 245, 255, 0.11), rgba(21, 16, 39, 0.88));
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 1rem 1rem 1.4rem;
+    text-align: left;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+    transform: rotate(var(--card-tilt, 0deg));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+  }
+  
+  .polaroid-card:hover,
+  .polaroid-card:focus-visible {
+    transform: rotate(0deg) translateY(-10px) scale(1.03);
+    border-color: var(--color-pink);
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6), var(--glow-pink);
+    outline: none;
+  }
+  
+  .polaroid-card.viewed {
+    border-color: rgba(232, 209, 155, 0.45);
+  }
+  
+  .polaroid-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background: #0c0a1d;
+  }
+  
+  .polaroid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .polaroid-art {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  .art-twilight {
+    background: radial-gradient(circle at 30% 25%, rgba(243, 165, 213, 0.45), rgba(168, 139, 255, 0.25) 55%, #110d26);
+  }
+  
+  .art-starlight {
+    background: radial-gradient(circle at 70% 25%, rgba(141, 220, 255, 0.45), rgba(21, 16, 39, 0.85) 70%);
+  }
+  
+  .art-golden {
+    background: radial-gradient(circle at 50% 30%, rgba(232, 209, 155, 0.42), rgba(168, 139, 255, 0.2) 60%, #140f29);
+  }
+  
+  .art-symbol {
+    font-size: 2.3rem;
+    filter: drop-shadow(0 0 12px rgba(255, 245, 255, 0.6));
+  }
+  
+  .art-hint {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 245, 255, 0.6);
+  }
+  
+  .memory-seen-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(8, 8, 23, 0.8);
+    color: var(--color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    border: 1px solid var(--color-gold);
+  }
+  
+  .polaroid-date {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-blue);
+    margin-bottom: 0.25rem;
+  }
+  
+  .polaroid-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--color-white);
+    margin-bottom: 0.3rem;
+  }
+  
+  .polaroid-excerpt {
+    font-family: var(--font-handwriting);
+    font-size: 1.25rem;
+    color: var(--color-pink);
+    line-height: 1.3;
+  }
+  
+  /* Vista ampliada dentro del Modal */
+  .modal-polaroid-preview {
+    width: 100%;
+    max-height: 230px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+    border: 1px solid var(--glass-border);
+  }
+  
+  .modal-polaroid-preview .polaroid-art {
+    min-height: 170px;
+  }
+  
+  .handwritten-letter-box {
+    background: rgba(255, 245, 255, 0.04);
+    border-left: 2px solid var(--color-gold);
+    padding: 1rem 1.2rem;
+    border-radius: 0 14px 14px 0;
+    text-align: left;
+  }
+  
+  .handwritten-letter-box p {
+    font-family: var(--font-handwriting);
+    font-size: 1.45rem;
+    line-height: 1.5;
+    color: var(--color-white);
+  }
+  
+  /* Línea Temporal Estelar */
+  .stellar-timeline {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    padding-left: 2.2rem;
+  }
+  
+  .stellar-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 11px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--color-purple), var(--color-pink), var(--color-gold));
+    opacity: 0.55;
+  }
+  
+  .timeline-node {
+    position: relative;
+    margin-bottom: 1.8rem;
+  }
+  
+  .timeline-star {
+    position: absolute;
+    left: -2.2rem;
+    top: 1.1rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--color-gold);
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(232, 209, 155, 0.45);
+  }
+  
+  .timeline-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.4rem 1.6rem;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+  }
+  
+  .timeline-card:hover {
+    border-color: var(--color-purple);
+    background: var(--glass-bg-hover);
+  }
+  
+  .timeline-era {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-gold);
+  }
+  
+  .timeline-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    margin: 0.25rem 0 0.5rem;
+  }
+  
+  .timeline-card p {
+    font-size: 0.92rem;
+    color: rgba(255, 245, 255, 0.78);
+    margin-bottom: 1rem;
+  }
+  
+  .btn-read-note {
+    background: rgba(168, 139, 255, 0.16);
+    border: 1px solid var(--glass-border-glow);
+    color: var(--color-white);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-read-note:hover {
+    background: rgba(243, 165, 213, 0.28);
+    border-color: var(--color-pink);
+  }
+
+  /* ==========================================================================
+   ETAPA 5: MÓDULO 06 (MISTERIOS — ACERTIJOS Y RECOMPENSAS)
+   ========================================================================== */
+.rewards-vault {
+    max-width: 820px;
+    margin: 0 auto 2.5rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 1.4rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(12px);
+  }
+  
+  .vault-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-gold);
+    margin-bottom: 1.1rem;
+  }
+  
+  .rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+  
+  .reward-slot {
+    padding: 0.9rem 0.7rem;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: rgba(8, 8, 23, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    transition: var(--transition-smooth);
+  }
+  
+  .reward-slot.unlocked {
+    border-color: var(--color-gold);
+    background: linear-gradient(145deg, rgba(232, 209, 155, 0.16), rgba(168, 139, 255, 0.14));
+    box-shadow: 0 0 18px rgba(232, 209, 155, 0.25);
+  }
+  
+  .reward-gem {
+    font-size: 1.65rem;
+  }
+  
+  .reward-slot.locked .reward-gem {
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+  
+  .reward-name {
+    font-size: 0.78rem;
+    color: rgba(255, 245, 255, 0.85);
+  }
+  
+  .challenges-list {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  
+  .challenge-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 1.8rem;
+    backdrop-filter: blur(12px);
+    transition: var(--transition-smooth);
+  }
+  
+  .challenge-card.solved {
+    border-color: rgba(232, 209, 155, 0.5);
+  }
+  
+  .challenge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+  
+  .challenge-badge {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-blue);
+  }
+  
+  .challenge-status {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 245, 255, 0.08);
+    color: var(--color-gold);
+  }
+  
+  .challenge-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .challenge-question {
+    font-size: 0.96rem;
+    color: rgba(255, 245, 255, 0.86);
+    margin-bottom: 1.3rem;
+  }
+  
+  /* Opciones Múltiples */
+  .choice-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
+  }
+  
+  .btn-choice {
+    background: rgba(255, 245, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    color: var(--color-white);
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-choice:hover,
+  .btn-choice:focus-visible {
+    background: rgba(168, 139, 255, 0.24);
+    border-color: var(--color-purple);
+    transform: translateY(-2px);
+    outline: none;
+  }
+  
+  /* Formulario de texto */
+  .riddle-form {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  
+  .riddle-input {
+    flex: 1;
+    min-width: 210px;
+    background: rgba(8, 8, 23, 0.75);
+    border: 1px solid var(--glass-border-glow);
+    color: var(--color-white);
+    padding: 0.85rem 1.15rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+  }
+  
+  .riddle-input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 15px rgba(232, 209, 155, 0.25);
+  }
+  
+  /* Búsqueda de objeto oculto */
+  .hidden-search-box {
+    background: rgba(8, 8, 23, 0.65);
+    border: 1px dashed rgba(168, 139, 255, 0.4);
+    border-radius: 18px;
+    padding: 1rem;
+  }
+  
+  .search-instruction {
+    font-size: 0.82rem;
+    color: var(--color-pink);
+    margin-bottom: 0.75rem;
+  }
+  
+  .search-sky {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 70% 50%, rgba(168, 139, 255, 0.2), rgba(8, 8, 23, 0.95));
+    overflow: hidden;
+  }
+  
+  .decoy-star {
+    position: absolute;
+    color: rgba(255, 245, 255, 0.45);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+  
+  .hidden-relic-target {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    font-size: 1.45rem;
+    cursor: pointer;
+    opacity: 0.32;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    padding: 0.5rem;
+  }
+  
+  .hidden-relic-target:hover,
+  .hidden-relic-target:focus-visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.28);
+    outline: none;
+  }
+  
+  .challenge-feedback {
+    margin-top: 0.85rem;
+    font-size: 0.86rem;
+  }
+  
+  .challenge-feedback.retry {
+    color: var(--color-pink);
+  }
+  
+  .hint-area {
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255, 245, 255, 0.08);
+    padding-top: 0.8rem;
+  }
+  
+  .btn-hint-toggle {
+    background: transparent;
+    border: none;
+    color: var(--color-blue);
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  
+  .hint-text {
+    margin-top: 0.45rem;
+    font-size: 0.84rem;
+    color: rgba(255, 245, 255, 0.75);
+    font-style: italic;
+  }
+  
+  /* Caja de recompensa ya desbloqueada */
+  .reward-unlocked-box {
+    background: linear-gradient(135deg, rgba(232, 209, 155, 0.12), rgba(168, 139, 255, 0.12));
+    border: 1px solid rgba(232, 209, 155, 0.45);
+    border-radius: 16px;
+    padding: 1.1rem 1.3rem;
+  }
+  
+  .reward-unlocked-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .reward-big-icon {
+    font-size: 2rem;
+  }
+  
+  .reward-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-gold);
+  }
+  
+  .reward-message {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--color-white);
+  }
+
+  /* ==========================================================================
+   ETAPA 6: MÓDULO 07 (CONSTELACIONES — CIELO DE 10 ESTRELLAS)
+   ========================================================================== */
+.constellation-sky {
+    position: relative;
+    width: 100%;
+    min-height: 550px;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(141, 220, 255, 0.14) 0%, transparent 50%),
+      radial-gradient(circle at 25% 20%, rgba(168, 139, 255, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(15, 16, 40, 0.92) 0%, rgba(8, 8, 23, 0.98) 100%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.75), 0 20px 50px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    transition: border-color 1s ease, box-shadow 1s ease;
+  }
+  
+  .constellation-sky.completed {
+    border-color: var(--color-gold);
+    box-shadow: inset 0 0 80px rgba(232, 209, 155, 0.16), 0 0 40px rgba(141, 220, 255, 0.35);
+  }
+  
+  .constellation-lines-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  .constellation-line {
+    vector-effect: non-scaling-stroke;
+    transition: stroke 0.8s ease, stroke-width 0.8s ease, opacity 0.8s ease;
+  }
+  
+  .line-dim {
+    stroke: rgba(255, 245, 255, 0.14);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 6;
+  }
+  
+  .line-partial {
+    stroke: rgba(141, 220, 255, 0.45);
+    stroke-width: 1.6;
+    stroke-dasharray: 3 3;
+  }
+  
+  .line-lit {
+    stroke: #E8D19B;
+    stroke-width: 2.3;
+    filter: drop-shadow(0 0 6px rgba(232, 209, 155, 0.85));
+  }
+  
+  /* Botón de cada Estrella */
+  .sky-star-btn {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    z-index: 5;
+    padding: 0.45rem;
+    transition: transform 0.35s ease;
+  }
+  
+  .sky-star-btn:hover,
+  .sky-star-btn:focus-visible {
+    transform: translate(-50%, -50%) scale(1.2);
+    outline: none;
+    z-index: 10;
+  }
+  
+  .star-halo {
+    position: absolute;
+    top: 6px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(141, 220, 255, 0.35), transparent 70%);
+    animation: pulseGlow 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  .sky-star-btn.lit .star-halo {
+    width: 44px;
+    height: 44px;
+    background: radial-gradient(circle, rgba(232, 209, 155, 0.6), rgba(243, 165, 213, 0.25) 55%, transparent 75%);
+  }
+  
+  .star-core {
+    position: relative;
+    font-size: 1.35rem;
+    color: rgba(255, 245, 255, 0.72);
+    text-shadow: 0 0 10px rgba(141, 220, 255, 0.7);
+    transition: color 0.4s ease, text-shadow 0.4s ease, transform 0.4s ease;
+  }
+  
+  .sky-star-btn.lit .star-core {
+    color: var(--color-gold);
+    font-size: 1.6rem;
+    text-shadow: 0 0 14px var(--color-gold), 0 0 26px #FFF5FF;
+  }
+  
+  .star-name-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: rgba(255, 245, 255, 0.75);
+    background: rgba(8, 8, 23, 0.74);
+    border: 1px solid rgba(255, 245, 255, 0.12);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    backdrop-filter: blur(5px);
+  }
+  
+  .sky-star-btn.lit .star-name-tag {
+    border-color: rgba(232, 209, 155, 0.55);
+    color: var(--color-gold);
+  }
+  
+  @media (max-width: 640px) {
+    .constellation-sky {
+      min-height: 520px;
+    }
+  
+    .star-name-tag {
+      font-size: 0.62rem;
+      padding: 0.14rem 0.42rem;
+    }
+  }
+
+  /* ==========================================================================
+   ETAPA 7: MÓDULO 08 (LA CARTA FINAL — SOBRE Y PERGAMINO ESTELAR)
+   ========================================================================== */
+.final-stage-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Escena del Sobre */
+  .envelope-scene {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+  }
+  
+  .envelope-aura {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 209, 155, 0.22), rgba(168, 139, 255, 0.14) 55%, transparent 75%);
+    animation: pulseGlow 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  .celestial-envelope {
+    position: relative;
+    width: min(360px, 90vw);
+    height: 230px;
+    background: linear-gradient(155deg, #211842, #120d29);
+    border: 1px solid rgba(232, 209, 155, 0.55);
+    border-radius: 18px;
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65), 0 0 35px rgba(168, 139, 255, 0.3);
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 1.2rem;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+  }
+  
+  .celestial-envelope:hover,
+  .celestial-envelope:focus-visible {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 30px 65px rgba(0, 0, 0, 0.75), var(--glow-gold);
+    outline: none;
+  }
+  
+  /* Solapa triangular del sobre */
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 125px;
+    background: linear-gradient(180deg, rgba(168, 139, 255, 0.35), rgba(33, 24, 66, 0.95));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-bottom: 1px solid rgba(232, 209, 155, 0.4);
+    transform-origin: top center;
+    transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+  }
+  
+  .celestial-envelope.opening .envelope-flap {
+    transform: rotateX(180deg);
+  }
+  
+  .envelope-pocket {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(8, 8, 23, 0.5), transparent 60%);
+    pointer-events: none;
+  }
+  
+  /* Sello de Lacre Dorado */
+  .wax-seal {
+    position: relative;
+    z-index: 4;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff5d6, #e8d19b 55%, #9c7938);
+    box-shadow: 0 0 22px rgba(232, 209, 155, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #151027;
+    font-size: 1.5rem;
+    margin-bottom: 1.4rem;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+  }
+  
+  .celestial-envelope.opening .wax-seal {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  
+  .envelope-label {
+    position: relative;
+    z-index: 4;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  
+  /* Pergamino / Carta Desplegada */
+  .final-parchment {
+    width: 100%;
+    background: linear-gradient(165deg, rgba(25, 19, 48, 0.92), rgba(12, 10, 28, 0.96));
+    border: 1px solid rgba(232, 209, 155, 0.45);
+    border-radius: 28px;
+    padding: 2.8rem 2.4rem;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(168, 139, 255, 0.22);
+    backdrop-filter: blur(14px);
+    animation: fadeUpSlow 0.9s ease forwards;
+  }
+  
+  .parchment-ornament {
+    text-align: center;
+    color: var(--color-gold);
+    letter-spacing: 0.35em;
+    margin-bottom: 1.4rem;
+    font-size: 0.95rem;
+  }
+  
+  .letter-salutation {
+    font-family: var(--font-handwriting);
+    font-size: clamp(1.85rem, 4vw, 2.4rem);
+    color: var(--color-pink);
+    margin-bottom: 1.5rem;
+  }
+  
+  .letter-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  
+  .letter-line {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.5vw, 1.42rem);
+    line-height: 1.7;
+    color: rgba(255, 245, 255, 0.94);
+  }
+  
+  /* Aparición progresiva al abrir el sobre */
+  .final-parchment.animate-lines .letter-line,
+  .final-parchment.animate-lines .letter-signature,
+  .final-parchment.animate-lines .final-save-area {
+    opacity: 0;
+    animation: fadeUpSlow 1s ease var(--line-delay, 0.3s) forwards;
+  }
+  
+  .letter-signature {
+    border-top: 1px solid rgba(255, 245, 255, 0.12);
+    padding-top: 1.4rem;
+    margin-bottom: 2rem;
+    text-align: right;
+  }
+  
+  .closing-phrase {
+    font-size: 0.95rem;
+    color: rgba(255, 245, 255, 0.78);
+    margin-bottom: 0.3rem;
+  }
+  
+  .sender-name {
+    font-family: var(--font-handwriting);
+    font-size: 1.9rem;
+    color: var(--color-gold);
+  }
+  
+  .final-save-area {
+    text-align: center;
+  }
+  
+  .btn-save-universe {
+    background: linear-gradient(135deg, rgba(232, 209, 155, 0.25), rgba(243, 165, 213, 0.28));
+    border: 1px solid var(--color-gold);
+    color: var(--color-white);
+    padding: 1rem 2.1rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: var(--glow-gold);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-save-universe:hover,
+  .btn-save-universe:focus-visible {
+    transform: translateY(-3px) scale(1.03);
+    background: linear-gradient(135deg, rgba(232, 209, 155, 0.42), rgba(168, 139, 255, 0.42));
+    box-shadow: 0 0 35px rgba(232, 209, 155, 0.65);
+    outline: none;
+  }
+  
+  .saved-confirmation {
+    margin-top: 1rem;
+    font-size: 0.84rem;
+    color: var(--color-gold);
+  }
+  
+  /* Lluvia de destellos al guardar el universo */
+  .starlight-burst-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 95;
+    overflow: hidden;
+  }
+  
+  .celebration-spark {
+    position: absolute;
+    top: -30px;
+    color: var(--color-gold);
+    text-shadow: 0 0 12px #FFF5FF, 0 0 20px var(--color-pink);
+    animation: starShower 3.8s ease-in forwards;
+  }
+  
+  @keyframes starShower {
+    0% {
+      transform: translateY(0) rotate(0deg) scale(0.6);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(105vh) rotate(240deg) scale(1.2);
+      opacity: 0;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .final-parchment {
+      padding: 2rem 1.35rem;
+    }
+  }
+
+/* ==========================================================================
+   MEJORA CREATIVA MÓDULO 03: GALAXIA INTERACTIVA (RADAR, PARALLAX Y FUGACES)
+   ========================================================================== */
+.galaxy-hud-pills {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.galaxy-hud-pills .world-progress-pill {
+  margin-top: 0;
+}
+
+.radar-pill {
+  border-color: rgba(141, 220, 255, 0.35);
+  color: var(--color-blue);
+  transition: all 0.35s ease;
+}
+
+.radar-pill.radar-warm {
+  border-color: var(--color-pink);
+  color: var(--color-pink);
+  box-shadow: 0 0 15px rgba(243, 165, 213, 0.3);
+}
+
+.radar-pill.radar-hot {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: rgba(232, 209, 155, 0.2);
+  box-shadow: var(--glow-gold);
+}
+
+/* Capa Parallax 3D */
+.galaxy-parallax-layer {
+  position: absolute;
+  inset: -25px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(168, 139, 255, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(243, 165, 213, 0.2) 0%, transparent 42%),
+    radial-gradient(circle at 55% 40%, rgba(141, 220, 255, 0.14) 0%, transparent 45%);
+  transition: transform 0.25s ease-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Luz que sigue al cursor / dedo */
+.cursor-star-glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(141, 220, 255, 0.22) 0%, rgba(168, 139, 255, 0.08) 45%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+/* Partículas de polvo estelar */
+.stardust-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FFF5FF;
+  box-shadow: 0 0 8px var(--color-gold), 0 0 14px var(--color-purple);
+  pointer-events: none;
+  z-index: 3;
+  animation: stardustFade 0.85s ease-out forwards;
+}
+
+@keyframes stardustFade {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -18px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+/* Lunas orbitando cada planeta */
+.orbiting-moon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #FFF5FF;
+  box-shadow: 0 0 10px var(--color-gold);
+  animation: moonOrbit 7s linear infinite;
+}
+
+@keyframes moonOrbit {
+  0% { transform: rotate(0deg) translateX(48px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(48px) rotate(-360deg); }
+}
+
+/* Secreto oculto hasta que el radar lo detecta */
+.celestial-body.cloaked-secret {
+  opacity: 0.14;
+  filter: blur(2px);
+  transition: opacity 0.45s ease, filter 0.45s ease, transform 0.45s ease;
+}
+
+.celestial-body.cloaked-secret:hover,
+.celestial-body.cloaked-secret.secret-revealed-near {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+/* Estrellas fugaces atrapables */
+.shooting-stars-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.catchable-shooting-star {
+  position: absolute;
+  left: -80px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  padding: 0.6rem;
+  animation: flyAcrossCosmos 4.1s linear forwards;
+}
+
+.shooting-head {
+  font-size: 1.55rem;
+  filter: drop-shadow(0 0 12px #FFF5FF) drop-shadow(0 0 22px var(--color-gold));
+}
+
+.shooting-tail {
+  position: absolute;
+  right: 26px;
+  width: 75px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(232, 209, 155, 0.85));
+}
+
+@keyframes flyAcrossCosmos {
+  0% {
+    transform: translate(0, 0) rotate(12deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(100vw + 160px), 130px) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+/* Toast de deseo capturado */
+.shooting-wish-toast {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  background: linear-gradient(135deg, rgba(25, 19, 48, 0.94), rgba(15, 12, 34, 0.96));
+  border: 1px solid var(--color-gold);
+  color: var(--color-white);
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  box-shadow: var(--glow-gold);
+  max-width: 90%;
+  text-align: center;
+  animation: fadeUpSlow 0.4s ease forwards;
+}
+
+/* Barra inferior de ayuda dentro de la Galaxia */
+.galaxy-tip-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  text-align: center;
+  font-size: 0.76rem;
+  color: rgba(255, 245, 255, 0.65);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ==========================================================================
+   MEJORA CREATIVA MÓDULO 04: ROSAS MULTICAPA CON FÍSICA REALISTA
+   ========================================================================== */
+   .realistic-garden {
+    min-height: 560px;
+  }
+  
+  .roses-field {
+    position: relative;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2rem 1rem;
+    max-width: 880px;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 3rem;
+    align-items: end;
+  }
+  
+  .realistic-rose-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.4rem;
+    position: relative;
+  }
+  
+  .realistic-rose-btn:focus-visible {
+    outline: none;
+  }
+  
+  /* Pivote físico en la base del tallo */
+  .rose-physics-pivot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: bottom center;
+    will-change: transform;
+  }
+  
+  /* Copa de la Rosa Multicapa 3D */
+  .rose-blossom {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 3;
+  }
+  
+  /* Estado Capullo Cerrado */
+  .realistic-rose-btn.bud .rose-blossom {
+    transform: scale(0.56);
+  }
+  
+  .realistic-rose-btn.bud .rose-petal.outer {
+    opacity: 0.35;
+    transform: rotate(var(--r-deg)) translateY(-4px) scale(0.55);
+  }
+  
+  .realistic-rose-btn.bud .rose-petal.mid {
+    opacity: 0.75;
+    transform: rotate(var(--r-deg)) translateY(-2px) scale(0.72);
+  }
+  
+  /* Estado Florecido en Plenitud */
+  .realistic-rose-btn.bloomed .rose-blossom {
+    transform: scale(1.14);
+    filter: drop-shadow(0 0 18px var(--rose-color));
+  }
+  
+  /* Pétalos exteriores aterciopelados */
+  .rose-petal.outer {
+    position: absolute;
+    width: 34px;
+    height: 44px;
+    border-radius: 55% 55% 45% 45% / 70% 70% 30% 30%;
+    background: radial-gradient(circle at 50% 22%, #FFF5FF 0%, var(--rose-color) 55%, rgba(28, 12, 42, 0.92) 100%);
+    box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.45);
+    transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  .op1 { --r-deg: 0deg; transform: rotate(0deg) translateY(-16px); }
+  .op2 { --r-deg: 72deg; transform: rotate(72deg) translateY(-16px); }
+  .op3 { --r-deg: 144deg; transform: rotate(144deg) translateY(-16px); }
+  .op4 { --r-deg: 216deg; transform: rotate(216deg) translateY(-16px); }
+  .op5 { --r-deg: 288deg; transform: rotate(288deg) translateY(-16px); }
+  
+  /* Pétalos medios envueltos */
+  .rose-petal.mid {
+    position: absolute;
+    width: 26px;
+    height: 32px;
+    border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 25%, #ffffff 5%, var(--rose-color) 70%, #241038 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    transition: all 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s;
+  }
+  
+  .mp1 { --r-deg: 36deg; transform: rotate(36deg) translateY(-9px); }
+  .mp2 { --r-deg: 126deg; transform: rotate(126deg) translateY(-9px); }
+  .mp3 { --r-deg: 216deg; transform: rotate(216deg) translateY(-9px); }
+  .mp4 { --r-deg: 306deg; transform: rotate(306deg) translateY(-9px); }
+  
+  /* Corazón espiral de la rosa */
+  .rose-inner-bud {
+    position: relative;
+    z-index: 4;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: conic-gradient(from 45deg, #FFF5FF, var(--rose-color), #E8D19B, var(--rose-color), #FFF5FF);
+    box-shadow: 0 0 14px #FFF5FF, inset 0 0 6px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* Gota de rocío luminosa */
+  .rose-dewdrop {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 6px #ffffff;
+    z-index: 5;
+    opacity: 0.85;
+  }
+  
+  /* Sépalos verdes */
+  .rose-sepal {
+    position: absolute;
+    bottom: 4px;
+    width: 14px;
+    height: 22px;
+    background: linear-gradient(to top, #1f5e4b, #4ecdc4);
+    border-radius: 50% 0 50% 0;
+    z-index: 1;
+  }
+  
+  .s1 { transform: rotate(-38deg) translateX(-10px); }
+  .s2 { transform: rotate(38deg) translateX(10px) scaleX(-1); }
+  .s3 { transform: translateY(6px) scale(0.85); }
+  
+  /* Tallo Botánico */
+  .rose-stem {
+    position: relative;
+    width: 4px;
+    height: var(--stem-h, 72px);
+    background: linear-gradient(to bottom, #3aa682, #183d38);
+    border-radius: 4px;
+    margin-top: -10px;
+    box-shadow: 0 0 8px rgba(78, 205, 196, 0.25);
+  }
+  
+  .rose-leaf {
+    position: absolute;
+    width: 22px;
+    height: 12px;
+    background: linear-gradient(135deg, #4ecdc4, #1b4d3e);
+    border-radius: 60% 0 60% 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  
+  .rl-left {
+    top: 24px;
+    left: -20px;
+    transform: rotate(-22deg);
+  }
+  
+  .rl-right {
+    top: 40px;
+    right: -20px;
+    transform: scaleX(-1) rotate(-22deg);
+  }
+  
+  .rose-thorn {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+  }
+  
+  .t1 {
+    top: 16px;
+    right: -4px;
+    border-left: 5px solid #2b7a62;
+  }
+  
+  .t2 {
+    top: 34px;
+    left: -4px;
+    border-right: 5px solid #2b7a62;
+  }
+  
+  /* Pétalos arrastrados por el viento en todo el jardín */
+  .drifting-petals-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+  }
+  
+  .drifting-petal {
+    position: absolute;
+    left: -30px;
+    width: 12px;
+    height: 8px;
+    border-radius: 60% 0 60% 0;
+    background: radial-gradient(circle, #FFF5FF, var(--color-pink));
+    box-shadow: 0 0 8px rgba(243, 165, 213, 0.7);
+    opacity: 0.65;
+    animation: petalWindDrift 11s linear infinite;
+  }
+  
+  @keyframes petalWindDrift {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.75;
+    }
+    50% {
+      transform: translate(50vw, 25px) rotate(180deg);
+    }
+    85% {
+      opacity: 0.75;
+    }
+    100% {
+      transform: translate(105vw, -15px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .roses-field {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem 0.6rem;
+    }
+  
+    .rose-blossom {
+      width: 66px;
+      height: 66px;
+    }
+  }
+
+  /* ==========================================================================
+   MEJORA CREATIVA MÓDULOS 05 Y 07: CARRUSEL DE RECUERDOS Y CONSTELACIÓN VIVA
+   ========================================================================== */
+
+/* Carrusel Cinematográfico de Recuerdos */
+.memories-carousel-section {
+    max-width: 860px;
+    margin: 0 auto 3.5rem;
+  }
+  
+  .carousel-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 26px;
+  }
+  
+  .carousel-track {
+    display: flex;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  
+  .carousel-slide {
+    min-width: 100%;
+    padding: 0.35rem;
+  }
+  
+  .carousel-card-glass {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    background: linear-gradient(155deg, rgba(28, 21, 52, 0.88), rgba(12, 10, 28, 0.94));
+    border: 1px solid var(--glass-border-glow);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(14px);
+  }
+  
+  .carousel-visual {
+    position: relative;
+    min-height: 280px;
+    background: #0b091c;
+  }
+  
+  .carousel-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(8, 8, 23, 0.78);
+    border: 1px solid rgba(232, 209, 155, 0.5);
+    color: var(--color-gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  
+  .carousel-info {
+    padding: 2rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.85rem;
+  }
+  
+  .carousel-info h4 {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    color: var(--color-white);
+    line-height: 1.2;
+  }
+  
+  .carousel-handwriting {
+    font-family: var(--font-handwriting);
+    font-size: 1.5rem;
+    color: var(--color-pink);
+    line-height: 1.35;
+  }
+  
+  .carousel-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(21, 16, 39, 0.85);
+    border: 1px solid var(--glass-border-glow);
+    color: var(--color-white);
+    font-size: 1.1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition-smooth);
+    z-index: 5;
+  }
+  
+  .carousel-nav-btn:hover,
+  .carousel-nav-btn:focus-visible {
+    background: rgba(168, 139, 255, 0.35);
+    border-color: var(--color-gold);
+    transform: scale(1.1);
+    outline: none;
+  }
+  
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+  }
+  
+  .carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 245, 255, 0.25);
+    cursor: pointer;
+    transition: all 0.35s ease;
+  }
+  
+  .carousel-dot.active {
+    width: 28px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-purple), var(--color-gold));
+    box-shadow: 0 0 12px rgba(232, 209, 155, 0.6);
+  }
+  
+  /* Nuevos fondos artísticos para postales */
+  .art-aurora-dream {
+    background: radial-gradient(circle at 25% 25%, rgba(141, 220, 255, 0.5), rgba(168, 139, 255, 0.3) 50%, #0f0c24);
+  }
+  
+  .art-rose-nebula {
+    background: radial-gradient(circle at 70% 30%, rgba(243, 165, 213, 0.55), rgba(123, 55, 138, 0.35) 55%, #120b24);
+  }
+  
+  .art-celestial-gold {
+    background: radial-gradient(circle at 50% 25%, rgba(232, 209, 155, 0.5), rgba(243, 165, 213, 0.25) 55%, #130e26);
+  }
+  
+  .art-sparkles {
+    font-size: 0.85rem;
+    color: var(--color-gold);
+    letter-spacing: 0.35em;
+    opacity: 0.85;
+  }
+  
+  /* Animaciones extra para Constelaciones Vivas */
+  .constellation-heart-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 340px;
+    height: 340px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243, 165, 213, 0.14), rgba(168, 139, 255, 0.08) 50%, transparent 72%);
+    pointer-events: none;
+    animation: pulseGlow 4.5s ease-in-out infinite;
+  }
+  
+  .constellation-sky.completed .constellation-heart-glow {
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(232, 209, 155, 0.28), rgba(243, 165, 213, 0.18) 55%, transparent 75%);
+    animation: heartBeatSky 2.6s ease-in-out infinite;
+  }
+  
+  @keyframes heartBeatSky {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+    35% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+    65% { transform: translate(-50%, -50%) scale(1.02); opacity: 0.85; }
+  }
+  
+  .line-lit.animated-energy {
+    stroke-dasharray: 8 4;
+    animation: energyFlow 2.4s linear infinite;
+  }
+  
+  @keyframes energyFlow {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+  
+  .dynamic-star {
+    animation: starBobbing 4.2s ease-in-out infinite var(--float-delay, 0s);
+  }
+  
+  @keyframes starBobbing {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-6px); }
+  }
+  
+  .dynamic-star:hover,
+  .dynamic-star:focus-visible {
+    animation-play-state: paused;
+    transform: translate(-50%, -50%) scale(1.24);
+  }
+  
+  .star-ripple {
+    position: absolute;
+    top: 4px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 209, 155, 0.55);
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .sky-star-btn.lit .star-ripple {
+    animation: starRippleExpand 2.8s ease-out infinite;
+  }
+  
+  @keyframes starRippleExpand {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.85;
+    }
+    100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+  
+  @media (max-width: 720px) {
+    .carousel-card-glass {
+      grid-template-columns: 1fr;
+    }
+  
+    .carousel-visual {
+      min-height: 200px;
+    }
+  
+    .carousel-info {
+      padding: 1.4rem;
+      align-items: center;
+      text-align: center;
+    }
+  
+    .carousel-nav-btn {
+      width: 36px;
+      height: 36px;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* ==========================================================================
+   MEJORA DINÁMICA MÓDULO 05: CARRUSEL CONTINUO Y CONSTELACIÓN DEL TIEMPO VIVA
+   ========================================================================== */
+.memories-marquee-section {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto 3.8rem;
+  }
+  
+  .marquee-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+    padding: 0 0.5rem;
+  }
+  
+  .marquee-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 1.4rem 0;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 50%, rgba(168, 139, 255, 0.08), transparent 75%);
+  }
+  
+  .marquee-fade-left,
+  .marquee-fade-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 65px;
+    z-index: 6;
+    pointer-events: none;
+  }
+  
+  .marquee-fade-left {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg-primary) 10%, transparent);
+  }
+  
+  .marquee-fade-right {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg-primary) 10%, transparent);
+  }
+  
+  .marquee-track {
+    display: flex;
+    gap: 1.6rem;
+    width: max-content;
+    will-change: transform;
+  }
+  
+  .marquee-card {
+    position: relative;
+    width: 285px;
+    flex-shrink: 0;
+    background: linear-gradient(165deg, rgba(28, 21, 54, 0.88), rgba(12, 10, 28, 0.95));
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    overflow: hidden;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  
+  .marquee-card.float-up {
+    animation: cardBobUp 5.2s ease-in-out infinite;
+  }
+  
+  .marquee-card.float-down {
+    animation: cardBobDown 5.8s ease-in-out infinite;
+  }
+  
+  @keyframes cardBobUp {
+    0%, 100% { transform: translateY(-6px); }
+    50% { transform: translateY(6px); }
+  }
+  
+  @keyframes cardBobDown {
+    0%, 100% { transform: translateY(6px); }
+    50% { transform: translateY(-6px); }
+  }
+  
+  .marquee-card:hover,
+  .marquee-card:focus-visible {
+    animation-play-state: paused;
+    transform: translateY(-10px) scale(1.03);
+    border-color: var(--color-pink);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7), var(--glow-pink);
+    outline: none;
+    z-index: 8;
+  }
+  
+  .marquee-card.viewed {
+    border-color: rgba(232, 209, 155, 0.55);
+  }
+  
+  /* Destello diagonal animado que cruza las tarjetas */
+  .card-shimmer {
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 245, 255, 0.12), transparent);
+    transform: skewX(-22deg);
+    animation: cardShimmerSweep 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 4;
+  }
+  
+  @keyframes cardShimmerSweep {
+    0%, 65% { left: -120%; }
+    100% { left: 160%; }
+  }
+  
+  .marquee-visual {
+    position: relative;
+    height: 185px;
+    overflow: hidden;
+  }
+  
+  .art-orbit-circle {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 245, 255, 0.25);
+    animation: spinClockwise 18s linear infinite;
+    pointer-events: none;
+  }
+  
+  .floating-symbol {
+    animation: pulseGlow 3.6s ease-in-out infinite;
+  }
+  
+  .marquee-body {
+    padding: 1.25rem 1.3rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  
+  .marquee-body h4 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--color-white);
+  }
+  
+  .marquee-quote {
+    font-family: var(--font-handwriting);
+    font-size: 1.32rem;
+    color: var(--color-pink);
+    line-height: 1.3;
+  }
+  
+  .marquee-cta {
+    margin-top: 0.35rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  
+  /* ==========================================================================
+     CONSTELACIÓN DEL TIEMPO VIVA (ANIMACIONES Y ENERGÍA EN MOVIMIENTO)
+     ========================================================================== */
+  .timeline-intro-hint {
+    text-align: center;
+    font-size: 0.84rem;
+    color: rgba(255, 245, 255, 0.65);
+    margin: -1.1rem auto 2.2rem;
+  }
+  
+  .alive-timeline {
+    position: relative;
+    max-width: 760px;
+    padding-left: 2.8rem;
+  }
+  
+  /* Haz de luz viajero que recorre la línea vertical continuamente */
+  .timeline-energy-beam {
+    position: absolute;
+    left: 10px;
+    top: 0;
+    width: 4px;
+    height: 65px;
+    border-radius: 999px;
+    background: linear-gradient(to bottom, transparent, var(--color-gold), #FFF5FF);
+    box-shadow: 0 0 16px var(--color-gold), 0 0 28px var(--color-purple);
+    animation: beamTravelDown 4.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  @keyframes beamTravelDown {
+    0% { top: 0%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 90%; opacity: 0; }
+  }
+  
+  .timeline-sparks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  
+  .t-spark {
+    position: absolute;
+    bottom: 0;
+    font-size: 0.75rem;
+    color: var(--color-blue);
+    animation: sparkRiseTimeline 5s linear infinite;
+  }
+  
+  @keyframes sparkRiseTimeline {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { transform: translateY(-420px) scale(1.1); opacity: 0; }
+  }
+  
+  /* Entrada animada de cada nodo al bajar */
+  .alive-node {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-bottom: 2.2rem;
+  }
+  
+  .alive-node.from-left {
+    transform: translateX(-24px) translateY(16px);
+  }
+  
+  .alive-node.from-right {
+    transform: translateX(24px) translateY(16px);
+  }
+  
+  .alive-node.in-view {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+  
+  /* Estrella con órbita giratoria */
+  .orbital-node {
+    left: -2.8rem;
+    width: 30px;
+    height: 30px;
+  }
+  
+  .node-orbit-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px dashed rgba(232, 209, 155, 0.7);
+    animation: spinClockwise 9s linear infinite;
+  }
+  
+  .alive-node:hover .node-orbit-ring {
+    border-color: var(--color-pink);
+    animation-duration: 3s;
+  }
+  
+  .interactive-tilt-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+  }
+  
+  .interactive-tilt-card:hover {
+    border-color: var(--color-gold);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(168, 139, 255, 0.35);
+  }
+  
+  .timeline-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+  }
+  
+  .timeline-chapter-num {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: rgba(232, 209, 155, 0.45);
+  }
+  
+  @media (max-width: 640px) {
+    .marquee-card {
+      width: 245px;
+    }
+  
+    .marquee-fade-left,
+    .marquee-fade-right {
+      width: 28px;
+    }
+  }
+
+  /* ==========================================================================
+   MEJORA VIDEOJUEGO DE AVENTURA MÓDULO 06: SANTUARIO DE LOS MISTERIOS
+   ========================================================================== */
+.adventure-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 920px;
+    margin: 0 auto 1.5rem;
+  }
+  
+  .level-selector-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .level-tab-btn {
+    background: rgba(21, 16, 39, 0.85);
+    border: 1px solid var(--glass-border);
+    color: rgba(255, 245, 255, 0.78);
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .level-tab-btn.active {
+    border-color: var(--color-gold);
+    background: rgba(232, 209, 155, 0.22);
+    color: var(--color-white);
+    box-shadow: var(--glow-gold);
+  }
+  
+  .level-tab-btn.completed {
+    border-color: rgba(141, 220, 255, 0.55);
+    color: var(--color-blue);
+  }
+  
+  .level-tab-btn.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  
+  .relic-inventory-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(21, 16, 39, 0.8);
+    border: 1px solid var(--glass-border);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+  }
+  
+  .inv-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-gold);
+    margin-right: 0.2rem;
+  }
+  
+  .inv-slot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 245, 255, 0.06);
+    border: 1px dashed rgba(255, 245, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: rgba(255, 245, 255, 0.4);
+  }
+  
+  .inv-slot.filled {
+    border-style: solid;
+    border-color: var(--color-gold);
+    background: rgba(232, 209, 155, 0.2);
+    color: var(--color-white);
+    box-shadow: 0 0 12px rgba(232, 209, 155, 0.45);
+  }
+  
+  /* Panel HUD de Misión */
+  .mission-hud-box {
+    max-width: 920px;
+    margin: 0 auto 1.2rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border-glow);
+    border-radius: 20px;
+    padding: 1.2rem 1.5rem;
+    backdrop-filter: blur(12px);
+  }
+  
+  .mission-hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+  
+  .mission-title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    color: var(--color-gold);
+  }
+  
+  .mission-objective {
+    font-size: 0.92rem;
+    color: rgba(255, 245, 255, 0.88);
+    margin-bottom: 0.75rem;
+  }
+  
+  .mission-log-banner {
+    background: rgba(8, 8, 23, 0.72);
+    border-left: 3px solid var(--color-pink);
+    padding: 0.55rem 0.9rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.85rem;
+    color: var(--color-blue);
+  }
+  
+  /* Escenario Jugable del Videojuego */
+  .adventure-arena {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    height: 440px;
+    margin: 0 auto;
+    border-radius: 26px;
+    border: 1px solid var(--glass-border-glow);
+    overflow: hidden;
+    cursor: crosshair;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.75), 0 20px 50px rgba(0, 0, 0, 0.6);
+    user-select: none;
+  }
+  
+  .adventure-arena.lvl-forest {
+    background:
+      radial-gradient(circle at 30% 30%, rgba(168, 139, 255, 0.22), transparent 50%),
+      radial-gradient(circle at 75% 70%, rgba(78, 205, 196, 0.16), transparent 50%),
+      #0b0a1f;
+  }
+  
+  .adventure-arena.lvl-chamber {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(232, 209, 155, 0.18), transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(243, 165, 213, 0.18), transparent 45%),
+      #100b24;
+  }
+  
+  .adventure-arena.lvl-fog {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(141, 220, 255, 0.16), transparent 60%),
+      #070714;
+  }
+  
+  .adventure-arena.lvl-throne {
+    background:
+      linear-gradient(90deg, rgba(168, 139, 255, 0.14), rgba(232, 209, 155, 0.22), rgba(243, 165, 213, 0.22)),
+      #120c29;
+  }
+  
+  .adventure-fog-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+  }
+  
+  /* Nodos y Objetos del Mapa */
+  .adv-node,
+  .adv-portal {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    z-index: 4;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  
+  .adv-node-aura {
+    position: absolute;
+    top: 2px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 139, 255, 0.45), transparent 70%);
+    animation: pulseGlow 2.8s ease-in-out infinite;
+  }
+  
+  .adv-node-icon,
+  .portal-icon {
+    position: relative;
+    font-size: 1.7rem;
+    filter: drop-shadow(0 0 10px rgba(255, 245, 255, 0.7));
+  }
+  
+  .adv-node.collected {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  
+  .adv-node-label {
+    font-size: 0.7rem;
+    background: rgba(8, 8, 23, 0.82);
+    border: 1px solid rgba(255, 245, 255, 0.15);
+    color: var(--color-white);
+    padding: 0.16rem 0.52rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  
+  /* Portal de Salida */
+  .adv-portal.closed {
+    opacity: 0.55;
+  }
+  
+  .adv-portal.open .portal-vortex {
+    position: absolute;
+    top: -6px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2px dashed var(--color-gold);
+    box-shadow: 0 0 24px var(--color-gold);
+    animation: spinClockwise 5s linear infinite;
+  }
+  
+  /* Explorador Controlable */
+  .adv-player {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 8;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .player-lantern {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 209, 155, 0.42), rgba(141, 220, 255, 0.15) 55%, transparent 75%);
+    animation: pulseGlow 2.2s ease-in-out infinite;
+  }
+  
+  .player-core {
+    position: relative;
+    font-size: 1.65rem;
+    filter: drop-shadow(0 0 12px #FFF5FF) drop-shadow(0 0 18px var(--color-gold));
+  }
+  
+  /* Onda al hacer clic para moverse */
+  .adv-click-ping {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--color-blue);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+    animation: clickPingAnim 0.65s ease-out forwards;
+  }
+  
+  @keyframes clickPingAnim {
+    0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+  }
+  
+  @media (max-width: 640px) {
+    .adventure-arena {
+      height: 380px;
+    }
+  }
+
+
+  /* ==========================================================================
+   MEJORA ARCADE ESPACIAL MÓDULO 06: NAVE ESTELAR, METEORITOS Y REGALOS
+   ========================================================================== */
+.shooter-hud-panel {
+    max-width: 920px;
+    margin: 0 auto 1.1rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border-glow);
+    border-radius: 20px;
+    padding: 1rem 1.4rem;
+    backdrop-filter: blur(12px);
+  }
+  
+  .shooter-stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .stat-badge {
+    font-size: 0.88rem;
+    color: var(--color-white);
+    background: rgba(8, 8, 23, 0.7);
+    border: 1px solid rgba(255, 245, 255, 0.12);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+  }
+  
+  .score-badge strong {
+    color: var(--color-gold);
+    font-size: 1rem;
+  }
+  
+  .score-progress-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 245, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+  }
+  
+  .score-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-purple), var(--color-pink), var(--color-gold));
+    box-shadow: 0 0 12px var(--color-gold);
+    transition: width 0.25s ease;
+  }
+  
+  .gift-message-ticker {
+    background: rgba(8, 8, 23, 0.78);
+    border-left: 3px solid var(--color-gold);
+    padding: 0.55rem 0.9rem;
+    border-radius: 0 12px 12px 0;
+    font-size: 0.86rem;
+    color: var(--color-pink);
+    min-height: 2.3rem;
+  }
+  
+  .gift-message-ticker.gift-flash {
+    animation: giftBannerPulse 0.8s ease;
+  }
+  
+  @keyframes giftBannerPulse {
+    0% { background: rgba(243, 165, 213, 0.32); transform: scale(1.01); }
+    100% { background: rgba(8, 8, 23, 0.78); transform: scale(1); }
+  }
+  
+  /* Arena del Juego de Nave */
+  .shooter-arena {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    height: 470px;
+    margin: 0 auto;
+    border-radius: 26px;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(168, 139, 255, 0.2), transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(243, 165, 213, 0.15), transparent 50%),
+      #070716;
+    border: 1px solid var(--glass-border-glow);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), 0 20px 50px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  
+  .shooter-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 8, 23, 0.82);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  
+  .overlay-card {
+    max-width: 440px;
+  }
+  
+  .overlay-card h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-white);
+    margin: 0.4rem 0 0.75rem;
+  }
+  
+  .overlay-card p {
+    font-size: 0.94rem;
+    color: rgba(255, 245, 255, 0.88);
+    margin-bottom: 0.8rem;
+  }
+  
+  .shooter-entities-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  
+  /* Láseres de la Nave */
+  .arcade-laser {
+    position: absolute;
+    width: 4px;
+    height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(to top, var(--color-blue), #FFF5FF);
+    box-shadow: 0 0 10px var(--color-blue), 0 0 18px #FFF5FF;
+    transform: translate(-50%, -50%);
+  }
+  
+  /* Meteoritos, Asteroides y Regalos cayendo */
+  .arcade-falling {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 1.85rem;
+    line-height: 1;
+  }
+  
+  .arcade-falling.meteor {
+    filter: drop-shadow(0 0 10px rgba(255, 140, 90, 0.75));
+  }
+  
+  .arcade-falling.heavy-asteroid {
+    font-size: 2.35rem;
+    filter: drop-shadow(0 0 12px rgba(168, 139, 255, 0.85));
+  }
+  
+  .arcade-falling.gift {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 14px var(--color-pink)) drop-shadow(0 0 22px var(--color-gold));
+    animation: giftWobble 1.2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes giftWobble {
+    from { transform: translate(-50%, -50%) rotate(-10deg) scale(1); }
+    to { transform: translate(-50%, -50%) rotate(10deg) scale(1.1); }
+  }
+  
+  .arcade-spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  /* Nave Espacial del Jugador */
+  .starfighter-ship {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .ship-body {
+    position: relative;
+    font-size: 2.15rem;
+    transform: rotate(-45deg);
+    filter: drop-shadow(0 0 14px #FFF5FF) drop-shadow(0 0 22px var(--color-blue));
+  }
+  
+  .ship-shield-aura {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1px solid rgba(141, 220, 255, 0.45);
+    background: radial-gradient(circle, rgba(141, 220, 255, 0.16), transparent 70%);
+  }
+  
+  .starfighter-ship.powered-up .ship-shield-aura {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 22px rgba(232, 209, 155, 0.7);
+  }
+  
+  .ship-thruster {
+    position: absolute;
+    bottom: -14px;
+    width: 10px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #FFF5FF, var(--color-pink), transparent);
+    animation: pulseGlow 0.25s infinite;
+  }
+  
+  @media (max-width: 640px) {
+    .shooter-arena {
+      height: 410px;
+    }
+  }
+
+  /* ==========================================================================
+   MEJORA METEORITOS REALISTAS, REGALOS EN BURBUJA Y JEFE FINAL (MÓDULO 06)
+   ========================================================================== */
+
+/* Meteoritos Rocosos Realistas con Cráteres y Estela Flameante */
+.realistic-meteor {
+    position: absolute;
+    border-radius: 46% 54% 48% 52% / 52% 44% 56% 48%;
+    background: radial-gradient(circle at 32% 30%, #9e7b6b 0%, #5c4038 52%, #24171c 100%);
+    box-shadow:
+      inset -5px -6px 10px rgba(0, 0, 0, 0.75),
+      inset 3px 3px 8px rgba(255, 190, 140, 0.4),
+      0 0 18px rgba(255, 115, 60, 0.65);
+  }
+  
+  .realistic-meteor.rock-meteor {
+    width: 34px;
+    height: 32px;
+  }
+  
+  .realistic-meteor.rock-titan {
+    width: 52px;
+    height: 48px;
+    background: radial-gradient(circle at 30% 28%, #8f7ae0 0%, #433273 55%, #19122e 100%);
+    box-shadow:
+      inset -6px -8px 12px rgba(0, 0, 0, 0.8),
+      inset 4px 4px 10px rgba(168, 139, 255, 0.55),
+      0 0 22px rgba(168, 139, 255, 0.75);
+  }
+  
+  .realistic-meteor.cracked {
+    filter: brightness(1.35) contrast(1.2);
+    outline: 2px dashed rgba(255, 245, 255, 0.75);
+  }
+  
+  .meteor-flame {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    height: 18px;
+    border-radius: 50% 50% 20% 20%;
+    background: linear-gradient(to top, rgba(255, 130, 60, 0.7), transparent);
+    pointer-events: none;
+  }
+  
+  .meteor-crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(15, 10, 18, 0.48);
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.7);
+  }
+  
+  .meteor-crater.c1 { width: 8px; height: 8px; top: 24%; left: 26%; }
+  .meteor-crater.c2 { width: 6px; height: 6px; top: 56%; left: 58%; }
+  .meteor-crater.c3 { width: 5px; height: 5px; top: 32%; left: 64%; }
+  
+  /* Regalo en Zigzag Protegido por Burbuja Cristalina */
+  .arcade-gift-box {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .arcade-gift-box.in-bubble {
+    border: 2px solid var(--color-blue);
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.45), rgba(141, 220, 255, 0.18) 65%, rgba(168, 139, 255, 0.35));
+    box-shadow: 0 0 18px rgba(141, 220, 255, 0.75), inset 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+  
+  .arcade-gift-box.unlocked-gift {
+    animation: giftWobble 0.75s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 16px var(--color-gold)) drop-shadow(0 0 24px var(--color-pink));
+  }
+  
+  .gift-emoji {
+    font-size: 1.55rem;
+  }
+  
+  /* Barra de Vida del Jefe Final */
+  .boss-hp-panel {
+    background: rgba(255, 75, 115, 0.14);
+    border: 1px solid rgba(255, 107, 139, 0.65);
+    border-radius: 14px;
+    padding: 0.55rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .boss-hp-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #ff9eb5;
+    margin-bottom: 0.35rem;
+  }
+  
+  .boss-hp-track {
+    width: 100%;
+    height: 9px;
+    background: rgba(8, 8, 23, 0.85);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  
+  .boss-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4d79, #f3a5d5, #e8d19b);
+    box-shadow: 0 0 12px #ff4d79;
+    transition: width 0.15s ease;
+  }
+  
+  /* Entidad del Jefe Final (Guardián del Eclipse) */
+  .eclipse-boss-entity {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 8;
+  }
+  
+  .boss-dark-halo {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 77, 121, 0.45), rgba(168, 139, 255, 0.25) 55%, transparent 75%);
+    animation: pulseGlow 1.8s ease-in-out infinite;
+  }
+  
+  .boss-orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed var(--color-gold);
+    animation: spinClockwise 6s linear infinite;
+  }
+  
+  .boss-core-icon {
+    position: relative;
+    font-size: 3.3rem;
+    filter: drop-shadow(0 0 18px #ff4d79) drop-shadow(0 0 28px var(--color-purple));
+  }
+  
+  /* Proyectiles del Jefe Final */
+  .boss-energy-orb {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF5FF 15%, #ff4d79 65%, #5c0029 100%);
+    box-shadow: 0 0 14px #ff4d79;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ==========================================================================
+   CONTENEDOR FIJO DEL VIDEOJUEGO CANVAS ARCADE (MÓDULO 06)
+   ========================================================================== */
+.arcade-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border-glow);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7), 0 0 30px rgba(168, 139, 255, 0.25);
+    background: #060614;
+    touch-action: none;
+    user-select: none;
+  }
+  
+  #eternia-arcade-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 900 / 520;
+    cursor: crosshair;
+  }
+
+  /* ==========================================================================
+   ETERNIA COSMIC ARCADE — INTERFAZ PREMIUM, HUD DUAL Y CONTROLES MÓVILES
+   ========================================================================== */
+.cosmic-command-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 960px;
+    margin: 0 auto 1.25rem;
+  }
+  
+  .cosmic-meta-cluster {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  .record-pill {
+    background: rgba(21, 16, 39, 0.85);
+    border: 1px solid rgba(232, 209, 155, 0.45);
+    color: var(--color-gold);
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    box-shadow: 0 0 14px rgba(232, 209, 155, 0.2);
+  }
+  
+  .combo-chip {
+    display: inline-block;
+    margin-left: 0.45rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(243, 165, 213, 0.2);
+    border: 1px solid var(--color-pink);
+    color: var(--color-pink);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  
+  .hud-action-group {
+    display: flex;
+    gap: 0.45rem;
+  }
+  
+  .hud-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(8, 8, 23, 0.82);
+    border: 1px solid var(--glass-border-glow);
+    color: var(--color-white);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .hud-icon-btn:hover,
+  .hud-icon-btn:focus-visible {
+    border-color: var(--color-gold);
+    transform: scale(1.08);
+    outline: none;
+  }
+  
+  /* Barras duales de Progreso y Energía Nova */
+  .hud-bars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+    margin-bottom: 0.7rem;
+  }
+  
+  .hud-bar-caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: rgba(255, 245, 255, 0.78);
+    margin-bottom: 0.28rem;
+  }
+  
+  .nova-energy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-blue), var(--color-purple), var(--color-gold));
+    box-shadow: 0 0 12px var(--color-blue);
+    transition: width 0.25s ease;
+  }
+  
+  .secondary-mission-strip {
+    font-size: 0.8rem;
+    color: var(--color-blue);
+    background: rgba(141, 220, 255, 0.08);
+    border: 1px solid rgba(141, 220, 255, 0.22);
+    border-radius: 10px;
+    padding: 0.4rem 0.8rem;
+    margin-bottom: 0.65rem;
+  }
+  
+  /* Contenedor Fijo del Canvas */
+  .arcade-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border-glow);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 32px rgba(168, 139, 255, 0.25);
+    background: #080817;
+    touch-action: none;
+    user-select: none;
+  }
+  
+  #eternia-arcade-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 540;
+    cursor: crosshair;
+  }
+  
+  .cinematic-entry {
+    animation: modalFadeScale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .overlay-controls-guide {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.78rem;
+    color: var(--color-blue);
+  }
+  
+  .overlay-controls-guide span {
+    background: rgba(21, 16, 39, 0.85);
+    border: 1px solid rgba(141, 220, 255, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+  
+  /* Cuadrícula de Estadísticas en Resultados */
+  .results-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    margin: 1rem 0;
+  }
+  
+  .res-stat {
+    background: rgba(21, 16, 39, 0.85);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 0.65rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  
+  .res-stat span {
+    font-size: 0.72rem;
+    color: rgba(255, 245, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  
+  .res-stat strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-gold);
+  }
+  
+  /* Controles Táctiles para Dispositivos Móviles */
+  .mobile-arcade-controls {
+    display: none;
+    max-width: 960px;
+    margin: 1rem auto 0;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+  }
+  
+  .touch-dpad {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .touch-ctrl-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(21, 16, 39, 0.9);
+    border: 1px solid var(--glass-border-glow);
+    color: var(--color-white);
+    font-size: 1.1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  
+  .touch-ctrl-btn:active {
+    background: rgba(168, 139, 255, 0.35);
+    transform: scale(0.95);
+  }
+  
+  .touch-nova-btn {
+    padding: 0.75rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 245, 255, 0.2);
+    background: rgba(21, 16, 39, 0.75);
+    color: rgba(255, 245, 255, 0.45);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: not-allowed;
+  }
+  
+  .touch-nova-btn.ready {
+    border-color: var(--color-gold);
+    background: linear-gradient(135deg, rgba(168, 139, 255, 0.4), rgba(232, 209, 155, 0.35));
+    color: var(--color-white);
+    box-shadow: var(--glow-gold);
+    cursor: pointer;
+  }
+  
+  @media (max-width: 768px) {
+    .hud-bars-grid {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  
+    .mobile-arcade-controls {
+      display: flex;
+    }
+  }
+
+  /* ==========================================================================
+   MÓDULO 06: MISTERIOS — SANTUARIO DE MEMORIA MUSICAL Y ESTRELLAS
+   ========================================================================== */
+.misterios-control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    max-width: 920px;
+    margin: 0 auto 1.1rem;
+  }
+  
+  .misterios-stats-cluster,
+  .misterios-audio-cluster {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  
+  .misterios-pill {
+    background: rgba(21, 16, 39, 0.82);
+    border: 1px solid var(--glass-border);
+    color: var(--color-white);
+    padding: 0.36rem 0.82rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    backdrop-filter: blur(10px);
+  }
+  
+  .misterios-pill.gold-pill {
+    border-color: rgba(232, 209, 155, 0.45);
+    color: var(--color-gold);
+  }
+  
+  .hud-icon-btn.active-glow {
+    border-color: var(--color-pink);
+    box-shadow: 0 0 14px rgba(243, 165, 213, 0.55);
+  }
+  
+  .mist-volume-range {
+    width: 74px;
+    accent-color: var(--color-purple);
+    cursor: pointer;
+  }
+  
+  /* Selector de 10 Niveles y Dock de Recompensas */
+  .misterios-progression-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    max-width: 920px;
+    margin: 0 auto 1rem;
+  }
+  
+  .misterios-levels-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+  }
+  
+  .mist-lvl-btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(21, 16, 39, 0.85);
+    border: 1px solid var(--glass-border);
+    color: rgba(255, 245, 255, 0.78);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .mist-lvl-btn.current {
+    border-color: var(--color-gold);
+    background: rgba(232, 209, 155, 0.22);
+    color: var(--color-white);
+    box-shadow: var(--glow-gold);
+    transform: scale(1.08);
+  }
+  
+  .mist-lvl-btn.done {
+    border-color: var(--color-blue);
+    color: var(--color-blue);
+  }
+  
+  .mist-lvl-btn.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  .lvl-reward-dot {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 0.65rem;
+  }
+  
+  .misterios-rewards-dock {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  
+  .mist-reward-chip {
+    background: rgba(21, 16, 39, 0.82);
+    border: 1px solid var(--glass-border);
+    color: rgba(255, 245, 255, 0.45);
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    cursor: not-allowed;
+    transition: var(--transition-smooth);
+  }
+  
+  .mist-reward-chip.unlocked {
+    border-color: var(--color-pink);
+    color: var(--color-white);
+    background: rgba(243, 165, 213, 0.16);
+    box-shadow: 0 0 12px rgba(243, 165, 213, 0.35);
+    cursor: pointer;
+  }
+  
+  .mist-reward-chip.unlocked:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-gold);
+  }
+  
+  .mist-global-progress-wrap {
+    max-width: 920px;
+    margin: 0 auto 1.2rem;
+  }
+  
+  .mist-progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: rgba(255, 245, 255, 0.75);
+    margin-bottom: 0.3rem;
+  }
+  
+  /* Escenario Espacial y Mandala de 4 Estrellas */
+  .misterios-sanctuary-stage {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    min-height: 500px;
+    margin: 0 auto;
+    border-radius: 28px;
+    border: 1px solid var(--glass-border-glow);
+    background: #080817;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 139, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem;
+    user-select: none;
+  }
+  
+  .misterios-sanctuary-stage.echo-error-shake {
+    animation: sanctuaryShake 0.42s ease;
+  }
+  
+  @keyframes sanctuaryShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-5px); }
+  }
+  
+  #misterios-galaxy-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .echo-status-banner {
+    position: relative;
+    z-index: 4;
+    background: rgba(21, 16, 39, 0.82);
+    border: 1px solid var(--glass-border-glow);
+    color: var(--color-white);
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  
+  .stars-mandala-arena {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 440px;
+    height: 370px;
+    margin: auto 0;
+  }
+  
+  .mandala-constellation-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  
+  .mandala-poly {
+    fill: rgba(168, 139, 255, 0.04);
+    stroke: rgba(232, 209, 155, 0.25);
+    stroke-width: 0.6;
+    stroke-dasharray: 2 2;
+  }
+  
+  .mandala-cross {
+    stroke: rgba(141, 220, 255, 0.16);
+    stroke-width: 0.5;
+  }
+  
+  /* Botones de las 4 Estrellas Interactivas */
+  .musical-star-btn {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 245, 255, 0.25), rgba(21, 16, 39, 0.88) 68%);
+    border: 2px solid var(--star-color);
+    box-shadow: 0 0 22px rgba(0, 0, 0, 0.6), inset 0 0 16px rgba(255, 245, 255, 0.12);
+    color: var(--color-white);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .star-pos-top { left: 50%; top: 18%; }
+  .star-pos-right { left: 82%; top: 50%; }
+  .star-pos-bottom { left: 50%; top: 82%; }
+  .star-pos-left { left: 18%; top: 50%; }
+  
+  .m-star-orbit {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px dashed var(--star-color);
+    opacity: 0.45;
+    animation: spinClockwise 14s linear infinite;
+    pointer-events: none;
+  }
+  
+  .m-star-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--star-color);
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .m-star-core {
+    font-size: 1.75rem;
+    color: var(--star-color);
+    filter: drop-shadow(0 0 10px var(--star-glow));
+    transition: transform 0.2s ease;
+  }
+  
+  .m-star-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 245, 255, 0.85);
+  }
+  
+  .musical-star-btn:hover {
+    transform: translate(-50%, -50%) scale(1.07);
+    box-shadow: 0 0 28px var(--star-glow);
+  }
+  
+  /* Estado Iluminado al Sonar o al Tocar */
+  .musical-star-btn.lit {
+    transform: translate(-50%, -50%) scale(1.16);
+    background: radial-gradient(circle, #FFF5FF 12%, var(--star-color) 65%, rgba(21, 16, 39, 0.9) 100%);
+    box-shadow: 0 0 42px var(--star-glow), 0 0 70px var(--star-glow);
+  }
+  
+  .musical-star-btn.lit .m-star-core {
+    color: #080817;
+    transform: scale(1.25);
+  }
+  
+  .musical-star-btn.lit .m-star-label {
+    color: #080817;
+    font-weight: 700;
+  }
+  
+  .musical-star-btn.lit .m-star-ripple {
+    animation: mStarRippleAnim 0.65s ease-out forwards;
+  }
+  
+  @keyframes mStarRippleAnim {
+    0% { transform: scale(1); opacity: 0.95; }
+    100% { transform: scale(1.75); opacity: 0; }
+  }
+  
+  /* Núcleo Central del Mandala */
+  .mandala-center-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: rgba(21, 16, 39, 0.86);
+    border: 1px solid rgba(232, 209, 155, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    backdrop-filter: blur(8px);
+  }
+  
+  .center-step-counter {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--color-gold);
+  }
+  
+  .btn-replay-echo {
+    background: transparent;
+    border: 1px solid rgba(141, 220, 255, 0.45);
+    color: var(--color-blue);
+    font-size: 0.68rem;
+    padding: 0.14rem 0.48rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-replay-echo:hover {
+    background: rgba(141, 220, 255, 0.2);
+    color: var(--color-white);
+  }
+  
+  /* Pantalla Superpuesta de Bienvenida / Pausa */
+  .misterios-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(8, 8, 23, 0.78);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  
+  .mist-overlay-card {
+    max-width: 460px;
+  }
+  
+  .mist-overlay-title {
+    font-family: var(--font-display);
+    font-size: 2.3rem;
+    color: var(--color-white);
+    margin: 0.35rem 0;
+  }
+  
+  .mist-overlay-quote {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--color-pink);
+    margin-bottom: 0.75rem;
+  }
+  
+  .mist-overlay-desc {
+    font-size: 0.92rem;
+    color: rgba(255, 245, 255, 0.85);
+    margin-bottom: 1.35rem;
+  }
+  
+  .mist-intro-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  /* Adaptación Móvil Vertical */
+  @media (max-width: 640px) {
+    .misterios-sanctuary-stage {
+      min-height: 450px;
+      padding: 1rem 0.75rem;
+    }
+  
+    .stars-mandala-arena {
+      max-width: 310px;
+      height: 310px;
+    }
+  
+    .musical-star-btn {
+      width: 82px;
+      height: 82px;
+    }
+  
+    .m-star-core {
+      font-size: 1.45rem;
+    }
+  
+    .mandala-center-core {
+      width: 66px;
+      height: 66px;
+    }
+  }
+
+  /* ==========================================================================
+   MÓDULO GALAXIA — GALAXIA DE LOS SUSURROS (EXPLORACIÓN INMERSIVA)
+   ========================================================================== */
+.galaxy-hud-strip {
+    max-width: 980px;
+    margin: 0 auto 1.15rem;
+    background: rgba(21, 16, 39, 0.72);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 0.85rem 1.1rem;
+    backdrop-filter: blur(12px);
+  }
+  
+  .gal-hud-metrics {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
+  }
+  
+  .gal-metric-pill {
+    font-size: 0.8rem;
+    color: rgba(255, 245, 255, 0.85);
+    background: rgba(8, 8, 23, 0.65);
+    border: 1px solid rgba(168, 139, 255, 0.22);
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+  }
+  
+  .gal-metric-pill strong {
+    color: var(--color-blue);
+  }
+  
+  .gal-metric-pill.secret-pill strong {
+    color: var(--color-gold);
+  }
+  
+  .gal-progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(8, 8, 23, 0.85);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  
+  .gal-progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-blue), var(--color-purple), var(--color-pink), var(--color-gold));
+    box-shadow: 0 0 12px rgba(168, 139, 255, 0.65);
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  /* Escenario Protagonista de la Galaxia */
+  .galaxy-whispers-viewport {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    height: 540px;
+    margin: 0 auto;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border-glow);
+    background: #080817;
+    box-shadow: 0 26px 65px rgba(0, 0, 0, 0.78), 0 0 38px rgba(168, 139, 255, 0.22);
+    user-select: none;
+  }
+  
+  #galaxy-whispers-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  
+  .galaxy-constellations-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  .constellation-glow-line {
+    filter: drop-shadow(0 0 4px currentColor);
+    opacity: 0.82;
+  }
+  
+  .constellation-glow-line.animate-draw {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: drawConstellationLine 1.4s ease forwards;
+  }
+  
+  @keyframes drawConstellationLine {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  .galaxy-celestial-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  /* Planetas Flotantes Interactivos (100% Centrados con sus Órbitas y Constelaciones) */
+.whisper-planet-node {
+    position: absolute;
+    width: var(--pl-size);
+    height: var(--pl-size);
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: planetGentleFloat 5.5s ease-in-out infinite alternate;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .whisper-planet-node:nth-child(even) {
+    animation-duration: 6.8s;
+    animation-delay: -1.8s;
+  }
+  
+  @keyframes planetGentleFloat {
+    0% { transform: translate(-50%, -50%) translateY(-4px); }
+    100% { transform: translate(-50%, -50%) translateY(5px); }
+  }
+  
+  .planet-sphere {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #FFF5FF 6%, var(--pl-primary) 45%, var(--pl-secondary) 92%);
+    box-shadow: 0 0 22px var(--pl-glow), inset -6px -8px 14px rgba(8, 8, 23, 0.65);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 2;
+  }
+  
+  .whisper-planet-node:hover .planet-sphere,
+  .whisper-planet-node:focus-visible .planet-sphere {
+    transform: scale(1.15);
+    box-shadow: 0 0 36px var(--pl-glow), 0 0 60px var(--pl-glow);
+  }
+  
+  .planet-saturn-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--pl-size) * 1.68);
+    height: calc(var(--pl-size) * 0.42);
+    transform: translate(-50%, -50%) rotate(-18deg);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 245, 255, 0.48);
+    box-shadow: 0 0 10px var(--pl-glow);
+    pointer-events: none;
+  }
+  
+  /* Órbitas concéntricas exactas alrededor de la esfera */
+  .planet-orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 245, 255, 0.28);
+    pointer-events: none;
+    z-index: 1;
+    animation: orbitRotateCenter 18s linear infinite;
+  }
+  
+  .planet-orbit.orbit-1 {
+    inset: -11px;
+  }
+  
+  .planet-orbit.orbit-2 {
+    inset: -20px;
+    animation-direction: reverse;
+    animation-duration: 26s;
+  }
+  
+  @keyframes orbitRotateCenter {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .planet-tag-label {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-white);
+    background: rgba(8, 8, 23, 0.82);
+    border: 1px solid rgba(255, 245, 255, 0.16);
+    padding: 0.18rem 0.62rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    transition: border-color 0.25s ease;
+    z-index: 3;
+  }
+  
+  .whisper-planet-node.discovered .planet-tag-label {
+    border-color: var(--pl-primary);
+    color: var(--pl-primary);
+  }
+  
+  /* Portal de Secretos Central (100% Concéntrico) */
+  .secret-portal-node {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .portal-vortex-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  
+  .portal-vortex-ring.ring-outer {
+    inset: -14px;
+    border: 1px dashed rgba(168, 139, 255, 0.5);
+    animation: orbitRotateCenter 12s linear infinite;
+  }
+  
+  .portal-vortex-ring.ring-inner {
+    inset: -6px;
+    border: 1px solid rgba(232, 209, 155, 0.5);
+    animation: orbitRotateCenter 8s linear infinite reverse;
+  }
+  
+  .portal-core-icon {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 139, 255, 0.35), rgba(8, 8, 23, 0.92));
+    border: 1px solid rgba(255, 245, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    box-shadow: 0 0 22px rgba(168, 139, 255, 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .secret-portal-node.unlocked .portal-core-icon {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 32px rgba(232, 209, 155, 0.85), 0 0 55px rgba(243, 165, 213, 0.55);
+  }
+  
+  .secret-portal-node:hover .portal-core-icon {
+    transform: scale(1.14);
+  }
+  
+  .portal-tag-label {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255, 245, 255, 0.78);
+    background: rgba(8, 8, 23, 0.84);
+    padding: 0.16rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 245, 255, 0.15);
+    z-index: 3;
+  }
+  
+  .secret-portal-node.unlocked .portal-tag-label {
+    color: var(--color-gold);
+    border-color: rgba(232, 209, 155, 0.5);
+  }
+  
+  /* Toast Flotante de Descubrimiento */
+  .galaxy-toast-banner {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 6;
+    background: rgba(21, 16, 39, 0.92);
+    border: 1px solid var(--color-gold);
+    color: var(--color-white);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    text-align: center;
+    max-width: 90%;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  
+  .galaxy-toast-banner.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* Ventana Emergente Diferenciada de Planetas */
+  .galaxy-detail-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    background: rgba(8, 8, 23, 0.74);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  
+  .galaxy-detail-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(21, 16, 39, 0.94);
+    border: 1px solid var(--modal-accent, var(--color-purple));
+    border-radius: 26px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8), 0 0 32px var(--modal-glow, rgba(168, 139, 255, 0.35));
+    animation: modalFadeScale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .galaxy-detail-modal.style-parchment-whisper {
+    border-style: double;
+    border-width: 3px;
+  }
+  
+  .galaxy-detail-modal.style-golden-seal {
+    background: linear-gradient(160deg, rgba(21, 16, 39, 0.96), rgba(42, 30, 56, 0.95));
+  }
+  
+  .planet-modal-orb {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    margin: 0 auto 0.85rem;
+  }
+  
+  .planet-modal-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-white);
+    margin: 0.2rem 0 0.85rem;
+  }
+  
+  .planet-modal-body {
+    background: rgba(8, 8, 23, 0.55);
+    border: 1px solid rgba(255, 245, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.1rem;
+    margin-bottom: 0.9rem;
+  }
+  
+  .planet-whisper-text {
+    font-family: var(--font-display);
+    font-size: 1.26rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-white);
+    margin: 0;
+  }
+  
+  .planet-discovery-note {
+    font-size: 0.76rem;
+    color: var(--color-gold);
+    margin-bottom: 1.15rem;
+  }
+  
+  /* Leyenda de Constelaciones debajo de la Galaxia */
+  .constellations-legend-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.75rem;
+    max-width: 980px;
+    margin: 1.1rem auto 0;
+  }
+  
+  .const-badge {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    background: rgba(21, 16, 39, 0.65);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 0.75rem 0.95rem;
+    opacity: 0.55;
+    transition: var(--transition-smooth);
+  }
+  
+  .const-badge.active {
+    opacity: 1;
+    border-color: var(--c-color);
+    box-shadow: 0 0 18px rgba(168, 139, 255, 0.18);
+  }
+  
+  .const-badge span {
+    color: var(--c-color);
+    font-size: 1.1rem;
+  }
+  
+  .const-badge strong {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--color-white);
+  }
+  
+  .const-badge small {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 245, 255, 0.72);
+    margin-top: 0.15rem;
+  }
+  
+  /* Adaptación Responsive para Tablets y Celulares */
+  @media (max-width: 768px) {
+    .galaxy-whispers-viewport {
+      height: 490px;
+    }
+  
+    .whisper-planet-node {
+      --pl-size: 42px !important;
+    }
+  
+    .planet-tag-label {
+      font-size: 0.68rem;
+      padding: 0.14rem 0.5rem;
+    }
+  
+    .gal-hud-metrics {
+      justify-content: center;
+    }
+  }
+
+  /* ==========================================================================
+   MÓDULO JARDÍN ETERNO — JARDÍN DE LOS SENTIMIENTOS (ETERNIA)
+   ========================================================================== */
+.garden-top-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: 1000px;
+    margin: 0 auto 0.9rem;
+  }
+  
+  .day-cycle-selector,
+  .garden-tools-cluster {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  
+  .day-mode-btn,
+  .garden-tool-btn {
+    background: rgba(21, 16, 39, 0.8);
+    border: 1px solid var(--glass-border);
+    color: rgba(255, 245, 255, 0.85);
+    padding: 0.36rem 0.8rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+  }
+  
+  .day-mode-btn:hover:not(:disabled),
+  .garden-tool-btn:hover {
+    border-color: var(--color-pink);
+    transform: translateY(-1px);
+  }
+  
+  .day-mode-btn.active {
+    background: rgba(243, 165, 213, 0.2);
+    border-color: var(--color-pink);
+    color: var(--color-white);
+    box-shadow: 0 0 12px rgba(243, 165, 213, 0.35);
+  }
+  
+  .garden-tool-btn.gold-tool {
+    border-color: rgba(232, 209, 155, 0.5);
+    color: var(--color-gold);
+  }
+  
+  .garden-progress-panel {
+    max-width: 1000px;
+    margin: 0 auto 1.1rem;
+    background: rgba(21, 16, 39, 0.68);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 0.75rem 1rem;
+    backdrop-filter: blur(10px);
+  }
+  
+  .garden-metrics-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.78rem;
+    color: rgba(255, 245, 255, 0.85);
+  }
+  
+  .g-metric strong {
+    color: var(--color-blue);
+  }
+  
+  /* Escenario Vivo con 4 Momentos del Día */
+  .eternal-garden-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 550px;
+    margin: 0 auto;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border-glow);
+    box-shadow: 0 26px 65px rgba(0, 0, 0, 0.78);
+    transition: background 1.4s ease, box-shadow 1.4s ease;
+    user-select: none;
+  }
+  
+  .eternal-garden-stage.theme-amanecer {
+    background: linear-gradient(180deg, #2a1b42 0%, #7d4b7b 42%, #e8a5b8 72%, #1d352e 100%);
+  }
+  
+  .eternal-garden-stage.theme-dia {
+    background: linear-gradient(180deg, #1b3b6f 0%, #4b86b4 45%, #8ddcff 72%, #234738 100%);
+  }
+  
+  .eternal-garden-stage.theme-atardecer {
+    background: linear-gradient(180deg, #151027 0%, #4f2859 42%, #c96b8b 70%, #192b28 100%);
+  }
+  
+  .eternal-garden-stage.theme-noche {
+    background: linear-gradient(180deg, #080817 0%, #151027 52%, #1e183d 76%, #0f1f1d 100%);
+  }
+  
+  .eternal-garden-stage.secret-realm {
+    box-shadow: 0 26px 65px rgba(0, 0, 0, 0.85), 0 0 42px rgba(243, 165, 213, 0.35);
+  }
+  
+  #garden-atmosphere-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  /* Paisaje y Colinas Parallax */
+  .garden-scenery-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    transition: transform 0.4s ease-out;
+  }
+  
+  .garden-hill {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    border-radius: 50% 50% 0 0;
+  }
+  
+  .hill-back {
+    bottom: 18%;
+    height: 36%;
+    background: rgba(21, 38, 38, 0.65);
+  }
+  
+  .hill-mid {
+    bottom: 8%;
+    height: 34%;
+    background: rgba(18, 36, 33, 0.85);
+  }
+  
+  .garden-meadow-base {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    height: 30%;
+    background: linear-gradient(180deg, #16302b 0%, #0d1d1c 100%);
+  }
+  
+  .garden-tree {
+    position: absolute;
+    bottom: 28%;
+    font-size: 3.4rem;
+    opacity: 0.75;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+    animation: gentleWindSway 6s ease-in-out infinite alternate;
+  }
+  
+  .tree-left { left: 4%; }
+  .tree-right { right: 5%; animation-delay: -2s; }
+  
+  @keyframes gentleWindSway {
+    0% { transform: rotate(-2deg); }
+    100% { transform: rotate(2.5deg); }
+  }
+  
+  /* Lago de los Deseos */
+  .lake-of-wishes-zone {
+    position: absolute;
+    right: 8%;
+    bottom: 7%;
+    width: 34%;
+    height: 22%;
+    z-index: 3;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(141, 220, 255, 0.48) 0%, rgba(44, 92, 138, 0.78) 68%, rgba(16, 36, 56, 0.92) 100%);
+    border: 1px solid rgba(141, 220, 255, 0.55);
+    box-shadow: 0 0 28px rgba(141, 220, 255, 0.35), inset 0 0 18px rgba(255, 245, 255, 0.3);
+    cursor: pointer;
+    overflow: visible;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  
+  .lake-of-wishes-zone:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 38px rgba(141, 220, 255, 0.6);
+  }
+  
+  .lake-shimmer-surface {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 245, 255, 0.25) 50%, transparent 70%);
+    animation: lakeShimmerMove 5s linear infinite;
+    pointer-events: none;
+  }
+  
+  @keyframes lakeShimmerMove {
+    0% { opacity: 0.35; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.35; }
+  }
+  
+  .floating-wish-lotus {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 1.25rem;
+    filter: drop-shadow(0 0 8px var(--lotus-color));
+    animation: lotusBobbing 3.5s ease-in-out infinite alternate;
+  }
+  
+  @keyframes lotusBobbing {
+    0% { transform: translate(-50%, -50%) translateY(-2px); }
+    100% { transform: translate(-50%, -50%) translateY(3px); }
+  }
+  
+  .lake-badge-label {
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(8, 8, 23, 0.85);
+    border: 1px solid rgba(141, 220, 255, 0.45);
+    color: var(--color-blue);
+    font-size: 0.7rem;
+    padding: 0.16rem 0.65rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  
+  /* Parcela Rosa de los Deseos 2.0 */
+  .wish-rose-spot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  
+  .rose-spot-aura {
+    position: absolute;
+    top: 16px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--rose-g), transparent 70%);
+    pointer-events: none;
+  }
+  
+  .rose-spot-icon {
+    position: relative;
+    font-size: 2rem;
+    filter: drop-shadow(0 0 12px var(--rose-g));
+    transition: transform 0.3s ease;
+  }
+  
+  .wish-rose-spot:hover .rose-spot-icon {
+    transform: scale(1.18);
+  }
+  
+  .rose-spot-tag {
+    font-size: 0.7rem;
+    background: rgba(8, 8, 23, 0.84);
+    border: 1px solid var(--rose-c);
+    color: var(--color-white);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  
+  /* Puerta del Jardín Secreto */
+  .secret-garden-gate {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    background: rgba(21, 16, 39, 0.82);
+    border: 1px solid rgba(255, 245, 255, 0.25);
+    border-radius: 18px;
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    backdrop-filter: blur(8px);
+    transition: var(--transition-smooth);
+  }
+  
+  .secret-garden-gate.unlocked {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 24px rgba(232, 209, 155, 0.55);
+  }
+  
+  .secret-garden-gate:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  
+  .gate-arch-icon {
+    font-size: 1.35rem;
+  }
+  
+  .gate-label {
+    font-size: 0.68rem;
+    color: var(--color-white);
+    white-space: nowrap;
+  }
+  
+  /* Flores con Pétalos Articulados y Personalidad Propia */
+  .garden-flowers-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+  
+  .sentient-flower-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: flowerBreezeSway 4.8s ease-in-out infinite alternate;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .sentient-flower-node:nth-child(even) {
+    animation-delay: -1.6s;
+  }
+  
+  @keyframes flowerBreezeSway {
+    0% { transform: translate(-50%, -50%) rotate(-3deg); }
+    100% { transform: translate(-50%, -50%) rotate(3.5deg); }
+  }
+  
+  .flower-aura {
+    position: absolute;
+    top: -8px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--fl-glow), transparent 72%);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+  
+  .flower-corolla {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .petal {
+    position: absolute;
+    width: 18px;
+    height: 24px;
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(circle at 50% 25%, #FFF5FF 5%, var(--fl-color) 75%);
+    box-shadow: 0 0 8px var(--fl-glow);
+    transform-origin: bottom center;
+    top: 2px;
+    transition: transform 0.5s ease;
+  }
+  
+  .p1 { transform: rotate(0deg); }
+  .p2 { transform: rotate(72deg); }
+  .p3 { transform: rotate(144deg); }
+  .p4 { transform: rotate(216deg); }
+  .p5 { transform: rotate(288deg); }
+  
+  .flower-pistil {
+    position: relative;
+    z-index: 2;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--fl-core);
+    box-shadow: 0 0 10px #FFF5FF;
+  }
+  
+  .flower-stem {
+    width: 3px;
+    height: 24px;
+    background: linear-gradient(180deg, #4fa87a, #1d4d3a);
+    border-radius: 2px;
+    margin-top: -4px;
+  }
+  
+  .flower-name-tag {
+    margin-top: 0.25rem;
+    font-size: 0.7rem;
+    color: var(--color-white);
+    background: rgba(8, 8, 23, 0.8);
+    border: 1px solid rgba(255, 245, 255, 0.16);
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  
+  .sentient-flower-node.discovered .flower-name-tag {
+    border-color: var(--fl-color);
+    color: var(--fl-color);
+  }
+  
+  .sentient-flower-node:hover .flower-corolla,
+  .sentient-flower-node.petals-open .flower-corolla,
+  .sentient-flower-node.guided-highlight .flower-corolla {
+    transform: scale(1.26) rotate(25deg);
+  }
+  
+  /* Mariposas Interactivas */
+  .garden-butterflies-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+  
+  .living-butterfly-btn {
+    position: absolute;
+    pointer-events: auto;
+    width: 34px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 10px var(--bf-color));
+  }
+  
+  .bf-wing {
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(circle, #FFF5FF 10%, var(--bf-color) 80%);
+    border-radius: 60% 40% 50% 50%;
+    animation: butterflyFlap 0.28s ease-in-out infinite alternate;
+  }
+  
+  .bf-wing.right {
+    border-radius: 40% 60% 50% 50%;
+  }
+  
+  .bf-body {
+    width: 3px;
+    height: 14px;
+    background: #FFF5FF;
+    border-radius: 99px;
+  }
+  
+  @keyframes butterflyFlap {
+    0% { transform: scaleX(1); }
+    100% { transform: scaleX(0.35); }
+  }
+  
+  /* Toast Flotante */
+  .garden-whisper-toast {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    z-index: 8;
+    background: rgba(21, 16, 39, 0.92);
+    border: 1px solid var(--color-gold);
+    color: var(--color-white);
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    text-align: center;
+    max-width: 90%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  
+  .garden-whisper-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* Modales Internos del Jardín */
+  .garden-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    background: rgba(8, 8, 23, 0.78);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+  }
+  
+  .garden-modal-card {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90%;
+    overflow-y: auto;
+    background: rgba(21, 16, 39, 0.95);
+    border: 1px solid var(--glass-border-glow);
+    border-radius: 24px;
+    padding: 1.6rem 1.4rem;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85);
+    animation: modalFadeScale 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .g-modal-title {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    color: var(--color-white);
+    margin: 0.25rem 0 0.65rem;
+  }
+  
+  .g-modal-story {
+    font-size: 0.9rem;
+    color: rgba(255, 245, 255, 0.82);
+    margin-bottom: 0.9rem;
+  }
+  
+  .g-modal-quote-box {
+    background: rgba(8, 8, 23, 0.6);
+    border-left: 3px solid var(--color-pink);
+    border-radius: 12px;
+    padding: 0.95rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+  
+  .g-modal-quote-box p {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--color-white);
+    margin: 0;
+  }
+  
+  .g-modal-meta {
+    font-size: 0.76rem;
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+  }
+  
+  /* Libro Botánico y Deseos Guardados */
+  .botanical-book-grid,
+  .saved-wishes-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-height: 250px;
+    overflow-y: auto;
+    text-align: left;
+    margin-top: 0.6rem;
+  }
+  
+  .botanical-entry,
+  .saved-wish-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    background: rgba(8, 8, 23, 0.65);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 0.7rem 0.85rem;
+  }
+  
+  .botanical-entry.unlocked {
+    border-color: var(--entry-c);
+  }
+  
+  .botanical-entry.locked {
+    opacity: 0.55;
+  }
+  
+  .botanical-icon {
+    font-size: 1.5rem;
+  }
+  
+  .botanical-info strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--color-white);
+  }
+  
+  .botanical-info p {
+    font-size: 0.82rem;
+    color: rgba(255, 245, 255, 0.85);
+    margin: 0.25rem 0;
+  }
+  
+  .botanical-info small {
+    font-size: 0.72rem;
+    color: var(--color-gold);
+  }
+  
+  /* Asistente Rosa de los Deseos 2.0 */
+  .rose-colors-picker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 1rem 0 1.2rem;
+  }
+  
+  .rose-color-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(8, 8, 23, 0.75);
+    border: 1px solid var(--glass-border);
+    color: var(--color-white);
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  
+  .rose-color-choice.selected {
+    border-color: var(--opt-c);
+    box-shadow: 0 0 14px var(--opt-c);
+  }
+  
+  .color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--opt-c);
+  }
+  
+  .soil-planting-pad {
+    width: 150px;
+    height: 110px;
+    margin: 0.8rem auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #3d2822 0%, #1c1210 85%);
+    border: 2px dashed var(--color-gold);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(232, 209, 155, 0.3);
+  }
+  
+  .soil-seed {
+    font-size: 1.8rem;
+  }
+  
+  .growth-emoji {
+    display: block;
+    font-size: 3.4rem;
+    margin: 0.6rem 0;
+    animation: pulseGlow 1s ease-in-out infinite alternate;
+  }
+  
+  @media (max-width: 768px) {
+    .eternal-garden-stage {
+      height: 510px;
+    }
+  
+    .lake-of-wishes-zone {
+      width: 44%;
+      height: 18%;
+      right: 4%;
+    }
+  
+    .flower-corolla {
+      width: 36px;
+      height: 36px;
+    }
+  
+    .petal {
+      width: 14px;
+      height: 19px;
+    }
+  }
+
+  /* ==========================================================================
+   MÓDULO MUSEO DE RECUERDOS — MUSEO DE LOS RECUERDOS (ETERNIA)
+   ========================================================================== */
+.museum-stats-bar {
+    max-width: 1020px;
+    margin: 0 auto 1rem;
+    background: rgba(21, 16, 39, 0.75);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 0.8rem 1.05rem;
+    backdrop-filter: blur(12px);
+  }
+  
+  .m-stats-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+  
+  .m-stat-pill {
+    font-size: 0.78rem;
+    color: rgba(255, 245, 255, 0.85);
+    background: rgba(8, 8, 23, 0.68);
+    border: 1px solid rgba(168, 139, 255, 0.22);
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+  }
+  
+  .m-stat-pill strong {
+    color: var(--color-blue);
+  }
+  
+  .m-stat-pill.gold strong {
+    color: var(--color-gold);
+  }
+  
+  /* Barra de Sub-vistas del Museo + Botón Sorpréndeme */
+  .museum-nav-dock {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: 1020px;
+    margin: 0 auto 1.15rem;
+  }
+  
+  .museum-tabs-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  
+  .m-tab-btn {
+    background: rgba(21, 16, 39, 0.82);
+    border: 1px solid var(--glass-border);
+    color: rgba(255, 245, 255, 0.82);
+    padding: 0.42rem 0.88rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .m-tab-btn:hover {
+    border-color: var(--color-pink);
+    transform: translateY(-1px);
+  }
+  
+  .m-tab-btn.active {
+    background: linear-gradient(135deg, rgba(168, 139, 255, 0.35), rgba(243, 165, 213, 0.25));
+    border-color: var(--color-gold);
+    color: var(--color-white);
+    box-shadow: 0 0 16px rgba(232, 209, 155, 0.28);
+  }
+  
+  .btn-surprise-memory {
+    background: linear-gradient(135deg, rgba(232, 209, 155, 0.25), rgba(243, 165, 213, 0.3));
+    border: 1px solid var(--color-gold);
+    color: var(--color-white);
+    padding: 0.44rem 1.05rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--glow-gold);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-surprise-memory:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Escenario Principal del Museo */
+  .museum-main-viewport {
+    position: relative;
+    width: 100%;
+    max-width: 1020px;
+    min-height: 540px;
+    margin: 0 auto;
+    border-radius: 28px;
+    border: 1px solid var(--glass-border-glow);
+    background: radial-gradient(circle at 50% 15%, #1d1538 0%, #080817 85%);
+    box-shadow: 0 26px 65px rgba(0, 0, 0, 0.78);
+    overflow: hidden;
+    padding: 1.4rem;
+  }
+  
+  #museum-ambient-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .museum-stage-content {
+    position: relative;
+    z-index: 3;
+  }
+  
+  /* Salas Temáticas */
+  .rooms-corridor-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .room-door-btn {
+    background: rgba(8, 8, 23, 0.78);
+    border: 1px solid var(--glass-border);
+    color: rgba(255, 245, 255, 0.8);
+    padding: 0.45rem 0.9rem;
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.12rem;
+    transition: var(--transition-smooth);
+  }
+  
+  .room-door-btn.active {
+    border-color: var(--room-accent);
+    background: rgba(21, 16, 39, 0.95);
+    box-shadow: 0 0 18px rgba(168, 139, 255, 0.35);
+  }
+  
+  .room-door-btn.locked {
+    opacity: 0.55;
+  }
+  
+  .room-door-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: var(--room-accent);
+  }
+  
+  .room-door-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  
+  .active-room-banner {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 1.4rem;
+  }
+  
+  .room-tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--room-accent);
+  }
+  
+  .active-room-banner h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-white);
+    margin: 0.2rem 0 0.35rem;
+  }
+  
+  .active-room-banner p {
+    font-size: 0.88rem;
+    color: rgba(255, 245, 255, 0.78);
+  }
+  
+  /* Cuadros Flotantes Iluminados */
+  .floating-frames-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.35rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .floating-art-frame {
+    position: relative;
+    background: rgba(21, 16, 39, 0.82);
+    border: 1px solid rgba(232, 209, 155, 0.32);
+    border-radius: 20px;
+    padding: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6);
+    animation: museumFrameFloat 5.5s ease-in-out infinite alternate;
+    animation-delay: var(--float-delay, 0s);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  
+  @keyframes museumFrameFloat {
+    0% { transform: translateY(-4px); }
+    100% { transform: translateY(5px); }
+  }
+  
+  .floating-art-frame:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--room-accent);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.75), 0 0 26px rgba(168, 139, 255, 0.35);
+  }
+  
+  .frame-ornate-border {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 245, 255, 0.14);
+    margin-bottom: 0.75rem;
+  }
+  
+  .frame-photo-img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .frame-art-box {
+    height: 175px;
+  }
+  
+  .frame-plaque {
+    text-align: center;
+  }
+  
+  .plaque-date {
+    font-size: 0.7rem;
+    color: var(--color-gold);
+    letter-spacing: 0.1em;
+  }
+  
+  .frame-plaque h4 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--color-white);
+    margin: 0.2rem 0 0.35rem;
+  }
+  
+  .plaque-cta {
+    font-size: 0.74rem;
+    color: var(--color-blue);
+  }
+  
+  /* Estante de Objetos con Historias Ocultas */
+  .room-artifacts-shelf {
+    background: rgba(8, 8, 23, 0.65);
+    border: 1px solid rgba(255, 245, 255, 0.12);
+    border-radius: 18px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  .shelf-label {
+    font-size: 0.78rem;
+    color: rgba(255, 245, 255, 0.75);
+  }
+  
+  .artifacts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  
+  .hidden-artifact-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(21, 16, 39, 0.9);
+    border: 1px solid var(--glass-border-glow);
+    color: var(--color-white);
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .hidden-artifact-btn:hover {
+    border-color: var(--color-gold);
+    transform: scale(1.05);
+  }
+  
+  .hidden-artifact-btn.found {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  
+  /* Álbum Digital Físico */
+  .album-top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+  
+  .album-cover-themes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+  }
+  
+  .cover-swatch {
+    background: rgba(8, 8, 23, 0.78);
+    border: 1px solid var(--glass-border);
+    color: var(--color-white);
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  
+  .cover-swatch.active {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  
+  .physical-book-spread {
+    display: grid;
+    grid-template-columns: 1fr 4px 1fr;
+    background: rgba(21, 16, 39, 0.92);
+    border: 2px solid rgba(232, 209, 155, 0.45);
+    border-radius: 22px;
+    min-height: 350px;
+    overflow: hidden;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75);
+    animation: modalFadeScale 0.4s ease;
+  }
+  
+  .physical-book-spread.cover-rose-velvet {
+    border-color: var(--color-pink);
+  }
+  
+  .physical-book-spread.cover-midnight-gold {
+    border-color: var(--color-gold);
+  }
+  
+  .book-page {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .book-spine-shadow {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(232, 209, 155, 0.25), rgba(0, 0, 0, 0.6));
+  }
+  
+  .book-page-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: var(--color-gold);
+    margin-bottom: 0.75rem;
+  }
+  
+  .book-photo-mount img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 245, 255, 0.16);
+  }
+  
+  .book-date-stamp {
+    margin-top: 0.65rem;
+    font-size: 0.78rem;
+    color: var(--color-blue);
+    text-align: center;
+  }
+  
+  .book-chapter-title {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    color: var(--color-white);
+    margin: 0.3rem 0 0.8rem;
+  }
+  
+  .book-chapter-text {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: rgba(255, 245, 255, 0.9);
+    margin-bottom: 1.2rem;
+  }
+  
+  .book-page-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  
+  .album-pagination-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  
+  .album-page-indicator {
+    font-size: 0.82rem;
+    color: var(--color-gold);
+  }
+  
+  /* Cápsulas del Tiempo */
+  .capsule-creator-card {
+    background: rgba(8, 8, 23, 0.72);
+    border: 1px solid var(--glass-border-glow);
+    border-radius: 22px;
+    padding: 1.3rem;
+    margin-bottom: 1.35rem;
+    text-align: center;
+  }
+  
+  .capsule-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .museum-input {
+    width: 100%;
+    background: rgba(21, 16, 39, 0.9);
+    border: 1px solid var(--glass-border-glow);
+    border-radius: 12px;
+    padding: 0.6rem 0.85rem;
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+  }
+  
+  .capsules-vault-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.9rem;
+  }
+  
+  .time-capsule-item {
+    background: rgba(21, 16, 39, 0.85);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 1.1rem;
+    text-align: center;
+  }
+  
+  .time-capsule-item.ready {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 22px rgba(232, 209, 155, 0.32);
+  }
+  
+  .cap-icon {
+    font-size: 2rem;
+    margin-bottom: 0.35rem;
+  }
+  
+  .cap-dates {
+    font-size: 0.76rem;
+    color: rgba(255, 245, 255, 0.75);
+    margin: 0.4rem 0 0.8rem;
+  }
+  
+  .cap-locked-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    color: var(--color-pink);
+    background: rgba(243, 165, 213, 0.14);
+    border: 1px solid rgba(243, 165, 213, 0.35);
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+  }
+  
+  /* Máquina del Tiempo */
+  .tm-controls-panel {
+    text-align: center;
+    margin-bottom: 1.3rem;
+  }
+  
+  .tm-selectors-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 440px;
+    margin: 0.85rem auto 0;
+  }
+  
+  .timeline-track-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid rgba(168, 139, 255, 0.4);
+  }
+  
+  .timeline-node-card {
+    position: relative;
+    background: rgba(21, 16, 39, 0.85);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .timeline-node-card:hover {
+    border-color: var(--color-gold);
+    transform: translateX(4px);
+  }
+  
+  .tm-node-dot {
+    position: absolute;
+    left: -1.92rem;
+    top: 1.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    box-shadow: 0 0 12px var(--color-gold);
+  }
+  
+  .tm-node-date {
+    font-size: 0.76rem;
+    color: var(--color-gold);
+    font-weight: 600;
+  }
+  
+  .tm-cat-chip {
+    font-size: 0.7rem;
+    color: var(--color-blue);
+  }
+  
+  .tm-node-body h4 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-white);
+    margin: 0.15rem 0 0.3rem;
+  }
+  
+  .tm-node-body p {
+    font-size: 0.85rem;
+    color: rgba(255, 245, 255, 0.8);
+    margin: 0;
+  }
+  
+  /* Mural de Recuerdos */
+  .mural-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+  
+  .mural-frame-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+  }
+  
+  .mural-constellation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .mural-photo-card {
+    position: relative;
+    background: rgba(21, 16, 39, 0.88);
+    border: 2px solid rgba(232, 209, 155, 0.45);
+    border-radius: 16px;
+    padding: 0.65rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .mural-constellation-grid.frame-style-violet .mural-photo-card {
+    border-color: var(--color-purple);
+  }
+  
+  .mural-constellation-grid.frame-style-rose .mural-photo-card {
+    border-color: var(--color-pink);
+  }
+  
+  .mural-photo-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+  }
+  
+  .mural-seq-num {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.55rem;
+    background: rgba(8, 8, 23, 0.85);
+    color: var(--color-gold);
+    font-size: 0.68rem;
+    padding: 0.12rem 0.48rem;
+    border-radius: 999px;
+  }
+  
+  .mural-photo-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  
+  .mural-card-info {
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+  
+  .mural-card-info small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--color-blue);
+  }
+  
+  .mural-card-info strong {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    color: var(--color-white);
+  }
+  
+  /* Modo Cinematográfico */
+  .museum-cinema-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: rgba(8, 8, 23, 0.88);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  
+  .museum-cinema-frame {
+    width: 100%;
+    max-width: 620px;
+    max-height: 92%;
+    overflow-y: auto;
+    background: rgba(21, 16, 39, 0.96);
+    border: 1px solid var(--color-gold);
+    border-radius: 26px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), 0 0 40px rgba(168, 139, 255, 0.3);
+    animation: modalFadeScale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .cinema-top-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .cinema-hero-photo {
+    width: 100%;
+    max-height: 270px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid rgba(232, 209, 155, 0.4);
+    margin-bottom: 1rem;
+  }
+  
+  .cinema-hero-art {
+    height: 220px;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+  }
+  
+  .cinema-caption-panel h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-white);
+    margin: 0.25rem 0 0.75rem;
+  }
+  
+  .cinema-caption-panel p {
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: rgba(255, 245, 255, 0.92);
+  }
+  
+  @media (max-width: 768px) {
+    .physical-book-spread {
+      grid-template-columns: 1fr;
+    }
+  
+    .book-spine-shadow {
+      height: 4px;
+      width: 100%;
+    }
+  
+    .museum-main-viewport {
+      padding: 1rem 0.85rem;
+    }
+  }
+
+  /* ==========================================================================
+   MÓDULO: CIELO DE CONSTELACIONES — OBSERVATORIO CELESTIAL (ETERNIA)
+   ========================================================================== */
+.constellations-world-shell {
+    width: min(92%, 1250px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  
+  .constellations-header {
+    margin-bottom: 0.25rem;
+  }
+  
+  /* Panel Superior Integrado y Equilibrado */
+  .constellations-hud-panel {
+    width: 100%;
+    background: rgba(17, 13, 34, 0.72);
+    border: 1px solid rgba(168, 139, 255, 0.26);
+    border-radius: 22px;
+    padding: 1rem 1.4rem;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  
+  .const-hud-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+  
+  .const-hud-metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  
+  .c-metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  
+  .c-metric-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255, 245, 255, 0.62);
+  }
+  
+  .c-metric-value {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-blue);
+  }
+  
+  .c-metric-value.gold {
+    color: var(--color-gold);
+  }
+  
+  .c-metric-divider {
+    width: 1px;
+    height: 26px;
+    background: rgba(255, 245, 255, 0.14);
+  }
+  
+  .const-hud-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  
+  .c-tool-btn {
+    background: rgba(24, 18, 48, 0.88);
+    border: 1px solid rgba(168, 139, 255, 0.35);
+    color: var(--color-white);
+    padding: 0.48rem 1.05rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  
+  .c-tool-btn:hover {
+    border-color: var(--color-gold);
+    transform: translateY(-1px);
+    box-shadow: 0 0 16px rgba(232, 209, 155, 0.32);
+  }
+  
+  .c-tool-btn.active-sound,
+  .c-tool-btn.gold-btn {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    background: rgba(232, 209, 155, 0.1);
+  }
+  
+  .const-progress-wrapper {
+    width: 100%;
+  }
+  
+  /* Escenario Celestial Panorámico (Protagonista) */
+  .constellations-sky-viewport {
+    position: relative;
+    width: 100%;
+    height: clamp(560px, 68vh, 720px);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(168, 139, 255, 0.35);
+    background: #060612;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 42px rgba(168, 139, 255, 0.2);
+    user-select: none;
+    transition: box-shadow 0.8s ease, border-color 0.8s ease;
+  }
+  
+  .constellations-sky-viewport.constellation-complete {
+    border-color: rgba(232, 209, 155, 0.65);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 52px rgba(232, 209, 155, 0.28);
+  }
+  
+  #constellations-universe-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  
+  .constellations-energy-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  .celestial-traced-line.newly-drawn {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: traceCelestialLine 1.1s ease forwards;
+  }
+  
+  @keyframes traceCelestialLine {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  .constellations-celestial-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    transition: transform 0.35s ease-out;
+  }
+  
+  /* La Luna de los Deseos */
+  .moon-of-wishes-btn {
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: moonFloatGentle 6s ease-in-out infinite alternate;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  @keyframes moonFloatGentle {
+    0% { transform: translate(-50%, -50%) translateY(-4px); }
+    100% { transform: translate(-50%, -50%) translateY(5px); }
+  }
+  
+  .moon-crescent-sphere {
+    position: relative;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #FFF5FF 12%, #E8D19B 65%, #b89856 100%);
+    box-shadow: 0 0 28px rgba(232, 209, 155, 0.8), 0 0 54px rgba(243, 165, 213, 0.3);
+    transition: transform 0.3s ease;
+  }
+  
+  .moon-of-wishes-btn:hover .moon-crescent-sphere {
+    transform: scale(1.14);
+  }
+  
+  .moon-orbital-ring {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 1px dashed rgba(232, 209, 155, 0.42);
+    animation: spinClockwise 16s linear infinite;
+    pointer-events: none;
+  }
+  
+  .moon-orbital-dot {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #FFF5FF;
+    box-shadow: 0 0 8px #E8D19B;
+    transform-origin: 0 43px;
+    animation: spinClockwise 16s linear infinite;
+    pointer-events: none;
+  }
+  
+  .moon-label-pill {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(8, 8, 23, 0.86);
+    border: 1px solid rgba(232, 209, 155, 0.42);
+    color: var(--color-gold);
+    font-size: 0.72rem;
+    padding: 0.18rem 0.68rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  
+  /* Las 10 Estrellas con Vida Propia */
+  .living-star-node {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    transform: translate(calc(-50% + var(--mag-x, 0px)), calc(-50% + var(--mag-y, 0px)));
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .star-energy-halo {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(141, 220, 255, 0.38), transparent 70%);
+    animation: starBreathPulse 3.4s ease-in-out infinite alternate;
+    animation-delay: var(--breath-delay, 0s);
+    pointer-events: none;
+  }
+  
+  .living-star-node.discovered .star-energy-halo {
+    inset: -10px;
+    background: radial-gradient(circle, rgba(232, 209, 155, 0.6), rgba(243, 165, 213, 0.22) 55%, transparent 75%);
+  }
+  
+  .living-star-node.supernova-glow .star-energy-halo {
+    inset: -18px;
+    background: radial-gradient(circle, rgba(255, 245, 255, 0.88), rgba(232, 209, 155, 0.5) 50%, transparent 75%);
+  }
+  
+  @keyframes starBreathPulse {
+    0% { transform: scale(0.86); opacity: 0.55; }
+    100% { transform: scale(1.2); opacity: 0.95; }
+  }
+  
+  .star-magnetic-aura {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px solid rgba(141, 220, 255, 0.28);
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  
+  .living-star-node:hover .star-magnetic-aura,
+  .living-star-node.magnetic-near .star-magnetic-aura {
+    opacity: 1;
+    transform: scale(1.28);
+    border-color: var(--color-gold);
+  }
+  
+  .star-core-diamond {
+    position: relative;
+    z-index: 2;
+    width: 15px;
+    height: 15px;
+    background: #FFF5FF;
+    transform: rotate(45deg);
+    border-radius: 3px;
+    box-shadow: 0 0 14px #8DDCFF, 0 0 26px rgba(168, 139, 255, 0.78);
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .living-star-node.discovered .star-core-diamond {
+    width: 18px;
+    height: 18px;
+    background: #FFF5FF;
+    box-shadow: 0 0 18px #E8D19B, 0 0 32px #F3A5D5;
+  }
+  
+  .living-star-node:hover .star-core-diamond {
+    transform: rotate(45deg) scale(1.28);
+  }
+  
+  .star-name-caption {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: rgba(255, 245, 255, 0.88);
+    background: rgba(8, 8, 23, 0.82);
+    border: 1px solid rgba(255, 245, 255, 0.14);
+    padding: 0.16rem 0.62rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  
+  .living-star-node.discovered .star-name-caption {
+    border-color: rgba(232, 209, 155, 0.52);
+    color: var(--color-gold);
+  }
+  
+  /* TARJETA INDEPENDIENTE DE LA GRAN REVELACIÓN (DEBAJO DEL ESCENARIO) */
+  .grand-revelation-section {
+    width: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba(232, 209, 155, 0.14), rgba(17, 13, 34, 0.88) 70%);
+    border: 1px solid rgba(232, 209, 155, 0.55);
+    border-radius: 24px;
+    padding: 1.75rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), 0 0 34px rgba(232, 209, 155, 0.18);
+    animation: modalFadeScale 0.6s ease;
+  }
+  
+  .grand-revelation-section.hidden {
+    display: none;
+  }
+  
+  .rev-card-ornament {
+    font-size: 0.9rem;
+    letter-spacing: 0.35em;
+    color: var(--color-gold);
+    margin-bottom: 0.35rem;
+  }
+  
+  .rev-tag {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-blue);
+    margin-bottom: 0.35rem;
+  }
+  
+  .rev-constellation-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    color: var(--color-gold);
+    margin: 0 0 0.65rem;
+    text-shadow: 0 0 22px rgba(232, 209, 155, 0.45);
+  }
+  
+  .rev-phrase {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--color-white);
+    max-width: 780px;
+    margin: 0 auto 1.15rem;
+  }
+  
+  .constellations-footer-nav {
+    text-align: center;
+    margin-top: 0.75rem;
+    padding-bottom: 1.5rem;
+  }
+  
+  /* Toast Flotante */
+  .sky-whisper-toast {
+    position: absolute;
+    top: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    z-index: 8;
+    background: rgba(17, 13, 34, 0.94);
+    border: 1px solid var(--color-blue);
+    color: var(--color-white);
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    text-align: center;
+    max-width: 90%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  
+  .sky-whisper-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* Modales Elegantes del Observatorio */
+  .sky-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 16;
+    background: rgba(6, 6, 18, 0.82);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  
+  .sky-modal-card {
+    width: 100%;
+    max-width: 490px;
+    max-height: 90%;
+    overflow-y: auto;
+    background: rgba(21, 16, 39, 0.96);
+    border: 1px solid var(--glass-border-glow);
+    border-radius: 24px;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 36px rgba(168, 139, 255, 0.28);
+    animation: modalFadeScale 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .star-modal-spark {
+    font-size: 2.2rem;
+    color: var(--color-gold);
+    text-shadow: 0 0 18px var(--color-gold);
+    margin-bottom: 0.3rem;
+  }
+  
+  .sky-modal-title {
+    font-family: var(--font-display);
+    font-size: 1.95rem;
+    color: var(--color-white);
+    margin: 0.25rem 0 0.85rem;
+  }
+  
+  .sky-modal-quote {
+    background: rgba(8, 8, 23, 0.62);
+    border: 1px solid rgba(232, 209, 155, 0.32);
+    border-radius: 16px;
+    padding: 1.15rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .sky-modal-quote p {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-white);
+    margin: 0;
+  }
+  
+  .moon-wishes-list,
+  .telescope-readings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    max-height: 170px;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+  }
+  
+  .moon-wish-pill,
+  .telescope-reading-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    background: rgba(8, 8, 23, 0.68);
+    border: 1px solid rgba(168, 139, 255, 0.24);
+    border-radius: 14px;
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+  }
+  
+  .moon-wish-pill p,
+  .telescope-reading-item p {
+    font-size: 0.84rem;
+    color: var(--color-white);
+    margin: 0;
+  }
+  
+  .moon-wish-pill small {
+    font-size: 0.7rem;
+    color: var(--color-gold);
+  }
+  
+  /* Adaptación Responsive para Tablets y Celulares */
+  @media (max-width: 768px) {
+    .constellations-world-shell {
+      width: 95%;
+      gap: 1rem;
+    }
+  
+    .constellations-hud-panel {
+      padding: 0.85rem 1rem;
+    }
+  
+    .const-hud-metrics {
+      gap: 0.85rem;
+      width: 100%;
+      justify-content: space-between;
+    }
+  
+    .c-metric-divider {
+      display: none;
+    }
+  
+    .const-hud-actions {
+      width: 100%;
+      justify-content: stretch;
+    }
+  
+    .const-hud-actions .c-tool-btn {
+      flex: 1;
+      text-align: center;
+    }
+  
+    .constellations-sky-viewport {
+      height: 490px;
+      border-radius: 22px;
+    }
+  
+    .moon-of-wishes-btn {
+      left: 84% !important;
+      top: 12% !important;
+    }
+  
+    .moon-crescent-sphere {
+      width: 36px;
+      height: 36px;
+    }
+  
+    .moon-label-pill {
+      font-size: 0.64rem;
+      padding: 0.14rem 0.5rem;
+    }
+  
+    .star-name-caption {
+      font-size: 0.64rem;
+      padding: 0.12rem 0.45rem;
+    }
+  
+    .grand-revelation-section {
+      padding: 1.35rem 1.15rem;
+    }
+  }
+
+  /* ==========================================================================
+   PANTALLA DE ENTRADA CINEMATOGRÁFICA — PORTAL DE ETERNIA
+   ========================================================================== */
+.eternia-portal-gateway {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #050510;
+    padding: 2rem 1.25rem;
+  }
+  
+  #eternia-entry-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .portal-ambient-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 48%, transparent 28%, rgba(4, 4, 14, 0.72) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  .portal-main-stage {
+    position: relative;
+    z-index: 4;
+    width: min(94%, 1180px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2.2rem;
+  }
+  
+  /* Gran Portal Celestial y Anillos de Energía */
+  .celestial-portal-core {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    width: clamp(310px, 46vw, 540px);
+    height: clamp(310px, 46vw, 540px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    transition: transform 0.35s ease-out, filter 0.7s ease;
+  }
+  
+  .eternia-portal-gateway.portal-activating .celestial-portal-core {
+    transform: translate(-50%, -50%) scale(1.42) !important;
+    filter: brightness(1.85);
+  }
+  
+  .portal-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(168, 139, 255, 0.32);
+  }
+  
+  .portal-ring.ring-outer {
+    inset: 0;
+    border-style: dashed;
+    border-color: rgba(232, 209, 155, 0.38);
+    box-shadow: 0 0 45px rgba(168, 139, 255, 0.2), inset 0 0 35px rgba(168, 139, 255, 0.16);
+    animation: portalSpinSlow 36s linear infinite;
+  }
+  
+  .portal-ring.ring-middle {
+    inset: 11%;
+    border-width: 1.5px;
+    border-color: rgba(141, 220, 255, 0.42);
+    box-shadow: 0 0 32px rgba(141, 220, 255, 0.24);
+    animation: portalSpinReverse 24s linear infinite;
+  }
+  
+  .portal-ring.ring-inner {
+    inset: 22%;
+    border: 1px solid rgba(232, 209, 155, 0.55);
+    box-shadow: 0 0 50px rgba(232, 209, 155, 0.26), inset 0 0 40px rgba(168, 139, 255, 0.32);
+    animation: portalPulseBreath 4.5s ease-in-out infinite alternate;
+  }
+  
+  .portal-gateway-arch {
+    position: absolute;
+    inset: 25%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 45%,
+      rgba(232, 209, 155, 0.18) 0%,
+      rgba(168, 139, 255, 0.22) 45%,
+      rgba(13, 10, 32, 0.78) 78%,
+      transparent 100%
+    );
+    overflow: hidden;
+  }
+  
+  .portal-inner-nebula {
+    position: absolute;
+    inset: -25%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      rgba(168, 139, 255, 0.24) 25%,
+      transparent 50%,
+      rgba(232, 209, 155, 0.22) 75%,
+      transparent 100%
+    );
+    animation: portalSpinSlow 18s linear infinite;
+  }
+  
+  @keyframes portalSpinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  @keyframes portalSpinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  
+  @keyframes portalPulseBreath {
+    0% { transform: scale(0.96); opacity: 0.72; }
+    100% { transform: scale(1.04); opacity: 1; }
+  }
+  
+  /* Tipografía y Presentación de ETERNIA */
+  .portal-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 760px;
+    padding: 1.5rem 1rem;
+  }
+  
+  .portal-continuity-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-blue, #8DDCFF);
+    background: rgba(15, 12, 34, 0.78);
+    border: 1px solid rgba(141, 220, 255, 0.35);
+    padding: 0.36rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.15rem;
+    backdrop-filter: blur(8px);
+    animation: portalFadeUp 0.9s ease both;
+  }
+  
+  .portal-continuity-pill.returning {
+    color: var(--color-gold, #E8D19B);
+    border-color: rgba(232, 209, 155, 0.45);
+  }
+  
+  .eternia-hero-title {
+    font-family: var(--font-display, "Cormorant Garamond", Georgia, serif);
+    font-size: clamp(3.3rem, 9vw, 6.4rem);
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    margin: 0 0 0.65rem;
+    padding-left: 0.24em;
+    color: #FFF5FF;
+    text-shadow:
+      0 0 24px rgba(232, 209, 155, 0.55),
+      0 0 54px rgba(168, 139, 255, 0.55);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .eternia-hero-title span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+    animation: letterRevealGlow 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  
+  .eternia-hero-title span:nth-child(1) { animation-delay: 0.1s; }
+  .eternia-hero-title span:nth-child(2) { animation-delay: 0.18s; }
+  .eternia-hero-title span:nth-child(3) { animation-delay: 0.26s; }
+  .eternia-hero-title span:nth-child(4) { animation-delay: 0.34s; }
+  .eternia-hero-title span:nth-child(5) { animation-delay: 0.42s; }
+  .eternia-hero-title span:nth-child(6) { animation-delay: 0.5s; }
+  .eternia-hero-title span:nth-child(7) { animation-delay: 0.58s; }
+  
+  @keyframes letterRevealGlow {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  .eternia-hero-tagline {
+    font-family: var(--font-display, "Cormorant Garamond", Georgia, serif);
+    font-size: clamp(1.25rem, 2.6vw, 1.72rem);
+    font-style: italic;
+    color: var(--color-gold, #E8D19B);
+    text-shadow: 0 0 18px rgba(232, 209, 155, 0.35);
+    margin: 0 0 1.85rem;
+    animation: portalFadeUp 1s ease 0.55s both;
+  }
+  
+  @keyframes portalFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Botón Principal: ✦ ENTRAR A ETERNIA ✦ */
+  .portal-cta-wrapper {
+    animation: portalFadeUp 1s ease 0.75s both;
+  }
+  
+  .btn-enter-eternia {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(28, 20, 58, 0.92), rgba(16, 12, 36, 0.96));
+    border: 1.5px solid var(--color-gold, #E8D19B);
+    color: #FFF5FF;
+    padding: 0.95rem 2.35rem;
+    border-radius: 999px;
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+    box-shadow:
+      0 0 26px rgba(232, 209, 155, 0.35),
+      0 0 48px rgba(168, 139, 255, 0.25),
+      inset 0 0 18px rgba(232, 209, 155, 0.15);
+    animation: enterBtnPulse 3.2s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  
+  @keyframes enterBtnPulse {
+    0%, 100% {
+      box-shadow: 0 0 24px rgba(232, 209, 155, 0.32), 0 0 42px rgba(168, 139, 255, 0.22);
+    }
+    50% {
+      box-shadow: 0 0 36px rgba(232, 209, 155, 0.62), 0 0 64px rgba(168, 139, 255, 0.42);
+    }
+  }
+  
+  .btn-enter-eternia:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: #FFF5FF;
+    box-shadow:
+      0 0 42px rgba(232, 209, 155, 0.78),
+      0 0 72px rgba(168, 139, 255, 0.55);
+  }
+  
+  .btn-energy-sheen {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 245, 255, 0.32), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+  
+  .btn-enter-eternia:hover .btn-energy-sheen {
+    left: 145%;
+  }
+  
+  /* Vista Previa Flotante de los Cinco Mundos */
+  .portal-worlds-preview {
+    width: 100%;
+    margin-top: 0.4rem;
+    animation: portalFadeUp 1.1s ease 0.95s both;
+  }
+  
+  .worlds-preview-caption {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(255, 245, 255, 0.58);
+    margin-bottom: 0.85rem;
+  }
+  
+  .worlds-preview-orbit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  .world-preview-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(16, 13, 34, 0.72);
+    border: 1px solid rgba(168, 139, 255, 0.25);
+    border-radius: 16px;
+    padding: 0.55rem 0.95rem;
+    backdrop-filter: blur(10px);
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  
+  .world-preview-chip:hover {
+    transform: translateY(-3px);
+    border-color: rgba(232, 209, 155, 0.5);
+  }
+  
+  .w-chip-icon {
+    font-size: 1.15rem;
+    color: var(--color-gold, #E8D19B);
+  }
+  
+  .w-chip-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .w-chip-info strong {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #FFF5FF;
+  }
+  
+  .w-chip-info small {
+    font-size: 0.68rem;
+    color: rgba(255, 245, 255, 0.62);
+  }
+  
+  /* Destello Cinematográfico de Transición al Mapa */
+  .portal-warp-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 48%, #FFF5FF 0%, #E8D19B 35%, #191233 85%);
+    transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .portal-warp-flash.active {
+    opacity: 1;
+  }
+  
+  /* Preferencias de Movimiento Reducido */
+  @media (prefers-reduced-motion: reduce) {
+    .portal-ring,
+    .portal-inner-nebula,
+    .btn-enter-eternia,
+    .eternia-hero-title span {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+  
+  /* Adaptación Responsive para Celulares */
+  @media (max-width: 768px) {
+    .eternia-portal-gateway {
+      padding: 1.5rem 0.9rem;
+    }
+  
+    .celestial-portal-core {
+      width: 290px;
+      height: 290px;
+      top: 38%;
+    }
+  
+    .eternia-hero-title {
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+    }
+  
+    .btn-enter-eternia {
+      padding: 0.85rem 1.75rem;
+      font-size: 0.86rem;
+      letter-spacing: 0.13em;
+    }
+  
+    .worlds-preview-orbit {
+      gap: 0.5rem;
+    }
+  
+    .world-preview-chip {
+      padding: 0.45rem 0.75rem;
+    }
+  }
+
+  /* ==========================================================================
+   CENTRADO PERFECTO Y MOVIMIENTO CINEMATOGRÁFICO DE IMÁGENES EN EL MUSEO
+   ========================================================================== */
+
+@keyframes eterniaPhotoFloat {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+    }
+    50% {
+      transform: translateY(-7px) scale(1.022);
+    }
+  }
+  
+  @keyframes eterniaCinemaBreathe {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 12px 35px rgba(168, 139, 255, 0.25);
+    }
+    50% {
+      transform: scale(1.018);
+      box-shadow: 0 18px 46px rgba(232, 209, 155, 0.35);
+    }
+  }
+  
+  /* 1. Contenedor de cuadros en las Salas Temáticas */
+  .floating-frames-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.75rem;
+  }
+  
+  .floating-art-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: eterniaPhotoFloat 5.5s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  }
+  
+  .floating-art-frame:hover {
+    transform: translateY(-10px) scale(1.03);
+  }
+  
+  .frame-ornate-border {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  
+  /* Imágenes centradas y con movimiento suave dentro de las Salas */
+  .frame-photo-img {
+    width: 100%;
+    height: 230px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center center;
+    background: radial-gradient(circle at center, rgba(34, 24, 68, 0.92), rgba(9, 7, 22, 0.98));
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  }
+  
+  .floating-art-frame:hover .frame-photo-img {
+    transform: scale(1.06);
+    filter: brightness(1.08) contrast(1.04);
+  }
+  
+  /* 2. Vista ampliada en Modo Cine (centrada + respiración suave) */
+  .cinema-hero-img {
+    width: auto;
+    max-width: 100%;
+    max-height: 56vh;
+    margin: 0.85rem auto;
+    object-fit: contain;
+    object-position: center center;
+    background: rgba(6, 5, 16, 0.88);
+    border-radius: 14px;
+    display: block;
+    animation: eterniaCinemaBreathe 6.5s ease-in-out infinite;
+  }
+  
+  /* 3. Páginas del Álbum Digital (centradas + flotación sutil) */
+  .book-photo-mount {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  
+  .book-photo-mount img {
+    width: 100%;
+    height: 235px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center center;
+    background: rgba(12, 10, 28, 0.85);
+    border-radius: 12px;
+    display: block;
+    animation: eterniaPhotoFloat 6s ease-in-out infinite;
+    transition: transform 0.5s ease;
+  }
+  
+  .book-photo-mount:hover img {
+    transform: scale(1.05);
+  }
+  
+ /* ==========================================================================
+   4. MURAL DE RECUERDOS (GALERÍA PANORÁMICA + MARCOS REALES + SIN FRANJAS FEAS)
+   ========================================================================== */
+
+.memory-mural-wrapper {
+    width: 100%;
+    padding: 0.5rem 0 1.5rem;
+  }
+  
+  .mural-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.75rem;
+  }
+  
+  /* Cuadrícula panorámica en varias columnas */
+  .mural-panoramic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.6rem;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    align-items: stretch;
+  }
+  
+  /* Tarjeta / Marco del Mural */
+  .mural-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 0.85rem;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(26, 20, 54, 0.92), rgba(11, 9, 26, 0.96));
+    border: 1.5px solid rgba(232, 209, 155, 0.45);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(232, 209, 155, 0.08);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  
+  /* Colores dinámicos según el estilo de marco elegido */
+  .memory-mural-wrapper.style-gold .mural-tile {
+    border-color: rgba(232, 209, 155, 0.65);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(232, 209, 155, 0.14);
+  }
+  
+  .memory-mural-wrapper.style-violet .mural-tile {
+    border-color: rgba(168, 139, 255, 0.72);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(168, 139, 255, 0.22);
+  }
+  
+  .memory-mural-wrapper.style-rose .mural-tile {
+    border-color: rgba(243, 165, 213, 0.72);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(243, 165, 213, 0.22);
+  }
+  
+  .mural-tile:hover {
+    transform: translateY(-8px) scale(1.025);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.6), 0 0 24px rgba(232, 209, 155, 0.28);
+  }
+  
+  /* Imagen dentro del cuadro: encuadre limpio y elegante */
+  .mural-tile img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 11px;
+    display: block;
+    transition: transform 0.55s ease, filter 0.4s ease;
+  }
+  
+  .mural-tile:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.07);
+  }
+  
+  /* Placa inferior con fecha y título */
+  .mural-tile-caption {
+    width: 100%;
+    padding-top: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+  
+  .mural-tile-caption small {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #E8D19B;
+    opacity: 0.88;
+  }
+  
+  .mural-tile-caption strong {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #FFF5FF;
+    line-height: 1.3;
+  }
+
+  /* ==========================================================================
+   CORRECCIÓN DEL VISOR CINEMATOGRÁFICO (SIN ESPACIOS VACÍOS AL ABRIR FOTOS)
+   ========================================================================== */
+
+/* Fija el fondo oscuro a toda la ventana del navegador y centra el cuadro */
+#museum-cinema-backdrop.museum-cinema-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+    background: rgba(5, 4, 15, 0.86);
+    backdrop-filter: blur(10px);
+    overflow-y: auto;
+  }
+  
+  #museum-cinema-backdrop.hidden {
+    display: none !important;
+  }
+  
+  /* Ajusta el marco del visor al contenido real sin estirarlo de más */
+  #museum-cinema-frame.museum-cinema-frame {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 1.5rem 1.75rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 20px;
+    background: linear-gradient(165deg, rgba(24, 18, 52, 0.97), rgba(10, 8, 24, 0.99));
+    border: 1.5px solid rgba(232, 209, 155, 0.55);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(168, 139, 255, 0.25);
+  }
+  
+  /* Evita huecos laterales o verticales dentro de la imagen abierta */
+  #museum-cinema-frame .cinema-hero-img {
+    width: 100%;
+    max-width: 580px;
+    max-height: 44vh;
+    margin: 0.75rem auto;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 14px;
+    display: block;
+  }
+  
+  #museum-cinema-frame .cinema-top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  
+  #museum-cinema-frame .cinema-memory-story {
+    max-width: 560px;
+    margin: 0.5rem auto 0;
+    line-height: 1.6;
+  }
+
+  /* ==========================================================================
+   SUPER RECOMPENSA FINAL DEL NIVEL 10 (MISTERIOS)
+   ========================================================================== */
+@keyframes mysterySparkFall {
+    0% { transform: translateY(-10vh) rotate(0deg) scale(0.8); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(105vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+  
+  @keyframes grandCardEntrance {
+    0% { opacity: 0; transform: scale(0.82) translateY(24px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  
+  @keyframes relicPulseGlow {
+    0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 8px rgba(232, 209, 155, 0.6)); }
+    50% { transform: translateY(-6px) scale(1.14); filter: drop-shadow(0 0 18px rgba(243, 165, 213, 0.95)); }
+  }
+  
+  .mystery-grand-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+    background: radial-gradient(circle at center, rgba(38, 20, 74, 0.92), rgba(5, 4, 15, 0.96));
+    backdrop-filter: blur(12px);
+    overflow-y: auto;
+  }
+  
+  .mystery-confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  .m-spark-fall {
+    position: absolute;
+    top: -5%;
+    font-size: 1.45rem;
+    animation: mysterySparkFall 3.2s linear infinite;
+  }
+  
+  .mystery-grand-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 580px;
+    padding: 2.1rem 1.85rem;
+    border-radius: 24px;
+    text-align: center;
+    background: linear-gradient(160deg, rgba(32, 22, 68, 0.97), rgba(11, 9, 28, 0.99));
+    border: 2px solid rgba(232, 209, 155, 0.78);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 45px rgba(232, 209, 155, 0.32), inset 0 0 28px rgba(243, 165, 213, 0.14);
+    animation: grandCardEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  
+  .grand-relics-orbit {
+    display: flex;
+    justify-content: center;
+    gap: 1.15rem;
+    margin: 0.9rem 0 0.6rem;
+    font-size: 2.1rem;
+  }
+  
+  .grand-relics-orbit span {
+    display: inline-block;
+    animation: relicPulseGlow 2.4s ease-in-out infinite;
+  }
+  
+  .grand-relics-orbit span:nth-child(2) { animation-delay: 0.3s; }
+  .grand-relics-orbit span:nth-child(3) { animation-delay: 0.6s; }
+  .grand-relics-orbit span:nth-child(4) { animation-delay: 0.9s; }
+  
+  .grand-surprise-title {
+    font-size: 1.75rem;
+    color: #E8D19B;
+    margin: 0.3rem 0;
+    text-shadow: 0 0 18px rgba(232, 209, 155, 0.45);
+  }
+  
+  .grand-recipient-line {
+    font-size: 0.95rem;
+    color: #F3A5D5;
+    margin-bottom: 1rem;
+  }
+  
+  .grand-secret-scroll {
+    padding: 1.1rem 1.25rem;
+    border-radius: 16px;
+    background: rgba(255, 245, 255, 0.05);
+    border: 1px solid rgba(232, 209, 155, 0.3);
+    color: #FFF5FF;
+    font-style: italic;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  
+  .grand-gift-voucher {
+    padding: 0.95rem 1.1rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(232, 209, 155, 0.16), rgba(243, 165, 213, 0.16));
+    border: 1.5px dashed rgba(232, 209, 155, 0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: #FFF5FF;
+    font-weight: 500;
+  }
+  
+  .grand-gift-voucher small {
+    color: #E8D19B;
+    letter-spacing: 0.12em;
+    font-size: 0.76rem;
+  }
+
+  /* ==========================================================================
+   ETAPA 1 MEJORADA: CORTINA DE APERTURA Y ENTRADA CINEMATOGRÁFICA
+   ========================================================================== */
+@keyframes curtainStarPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); text-shadow: 0 0 18px rgba(232, 209, 155, 0.7); }
+    50% { transform: scale(1.25) rotate(18deg); text-shadow: 0 0 34px rgba(243, 165, 213, 0.95); }
+  }
+  
+  @keyframes secTickPop {
+    0% { transform: scale(1.18); color: #E8D19B; }
+    100% { transform: scale(1); color: #FFF5FF; }
+  }
+  
+  .eternia-cosmic-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1b1138 0%, #070614 75%, #04030b 100%);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+  }
+  
+  .eternia-cosmic-curtain.is-fading {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  
+  .curtain-core {
+    text-align: center;
+    padding: 1.5rem;
+  }
+  
+  .curtain-star {
+    display: inline-block;
+    font-size: 2.6rem;
+    color: #E8D19B;
+    animation: curtainStarPulse 1.4s ease-in-out infinite;
+  }
+  
+  .curtain-subtitle {
+    margin: 0.65rem 0 0.25rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #F3A5D5;
+  }
+  
+  .curtain-name {
+    margin: 0;
+    font-size: 2.2rem;
+    color: #FFF5FF;
+    text-shadow: 0 0 24px rgba(168, 139, 255, 0.65);
+  }
+  
+  /* Panel emocional con entrada escalonada (stagger) */
+  .lobby-soul-panel {
+    max-width: 760px;
+    margin: 1.25rem auto 2rem;
+    padding: 1.45rem 1.55rem;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(26, 18, 56, 0.88), rgba(11, 9, 26, 0.94));
+    border: 1px solid rgba(232, 209, 155, 0.38);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 28px rgba(168, 139, 255, 0.14);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.05rem;
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+    filter: blur(8px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+/* ==========================================================================
+   ETAPA 1: PANEL EMOCIONAL DE PORTADA (LIMPIO Y SIN DUPLICADOS)
+   ========================================================================== */
+   .lobby-soul-panel {
+    max-width: 760px;
+    margin: 0 auto 2.2rem;
+    padding: 1.35rem 1.5rem;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(26, 18, 56, 0.85), rgba(11, 9, 26, 0.92));
+    border: 1px solid rgba(232, 209, 155, 0.35);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(168, 139, 255, 0.12);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.95rem;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  
+  .lobby-soul-panel.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .lobby-greeting-pill {
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    color: #F3A5D5;
+    background: rgba(243, 165, 213, 0.1);
+    border: 1px solid rgba(243, 165, 213, 0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+  }
+  
+  .lobby-love-counter-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  
+  .lobby-counter-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #E8D19B;
+  }
+  
+  .lobby-counter-grid {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .l-time-unit {
+    min-width: 62px;
+    padding: 0.52rem 0.68rem;
+    border-radius: 14px;
+    background: rgba(255, 245, 255, 0.05);
+    border: 1px solid rgba(232, 209, 155, 0.28);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .l-time-unit strong {
+    font-size: 1.42rem;
+    color: #FFF5FF;
+    line-height: 1.1;
+    text-shadow: 0 0 12px rgba(232, 209, 155, 0.45);
+  }
+  
+  .l-time-unit span {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #A88BFF;
+    margin-top: 0.2rem;
+  }
+  
+  .l-time-sep {
+    color: #E8D19B;
+    font-weight: bold;
+    font-size: 1.15rem;
+  }
+  
+  .lobby-daily-scroll {
+    width: 100%;
+    padding: 0.88rem 1.2rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(168, 139, 255, 0.1), rgba(232, 209, 155, 0.08));
+    border: 1px dashed rgba(232, 209, 155, 0.45);
+    color: #FFF5FF;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.28rem;
+  }
+  
+  .lobby-daily-scroll:hover {
+    transform: translateY(-2px);
+    border-color: #E8D19B;
+  }
+  
+  .lobby-daily-scroll p {
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    transition: opacity 0.2s ease;
+  }
+  
+  .lobby-daily-scroll small {
+    font-size: 0.74rem;
+    color: #E8D19B;
+    opacity: 0.85;
+  }
+
+  /* ==========================================================================
+   NITIDEZ GARANTIZADA PARA EL PANEL EMOCIONAL DE PORTADA
+   ========================================================================== */
+#eternia-lobby-soul-panel.lobby-soul-panel {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* ==========================================================================
+   AJUSTE COMPACTO PARA LA PORTADA INICIAL (SIN EMPUJAR EL TÍTULO)
+   ========================================================================== */
+#eternia-lobby-soul-panel.lobby-hero-compact {
+    max-width: 640px;
+    margin: 1.4rem auto 0;
+    padding: 1rem 1.25rem;
+    gap: 0.7rem;
+    position: relative;
+    z-index: 5;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .l-time-unit {
+    min-width: 54px;
+    padding: 0.4rem 0.55rem;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .l-time-unit strong {
+    font-size: 1.2rem;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .lobby-daily-scroll {
+    padding: 0.65rem 1rem;
+  }
+
+  /* ==========================================================================
+   AJUSTE EN PANTALLA DE PORTADA (ANTES DE ENTRAR)
+   ========================================================================== */
+#eternia-lobby-soul-panel.lobby-hero-compact {
+    max-width: 580px;
+    width: 92%;
+    margin: 1.1rem auto 0;
+    padding: 0.9rem 1.15rem;
+    gap: 0.6rem;
+    position: relative;
+    z-index: 20;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .lobby-greeting-pill {
+    font-size: 0.82rem;
+    padding: 0.3rem 0.85rem;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .lobby-counter-label {
+    font-size: 0.72rem;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .l-time-unit {
+    min-width: 50px;
+    padding: 0.35rem 0.5rem;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .l-time-unit strong {
+    font-size: 1.12rem;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .lobby-daily-scroll {
+    padding: 0.55rem 0.9rem;
+  }
+  
+  #eternia-lobby-soul-panel.lobby-hero-compact .lobby-daily-scroll p {
+    font-size: 0.9rem;
+  }
+
+  /* ==========================================================================
+   BOTÓN PORTAL CELESTIAL: "ENTRAR A ETERNIA"
+   ========================================================================== */
+@keyframes eterniaPortalPulse {
+    0%, 100% {
+      box-shadow:
+        0 0 22px rgba(168, 139, 255, 0.45),
+        0 0 44px rgba(243, 165, 213, 0.25),
+        inset 0 0 18px rgba(232, 209, 155, 0.22);
+    }
+    50% {
+      box-shadow:
+        0 0 32px rgba(232, 209, 155, 0.65),
+        0 0 62px rgba(168, 139, 255, 0.45),
+        inset 0 0 24px rgba(243, 165, 213, 0.35);
+    }
+  }
+  
+  @keyframes eterniaShimmerSweep {
+    0% {
+      transform: translateX(-140%) skewX(-22deg);
+    }
+    45%, 100% {
+      transform: translateX(260%) skewX(-22deg);
+    }
+  }
+  
+  @keyframes portalStarSpin {
+    0%, 100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 0.85;
+    }
+    50% {
+      transform: scale(1.3) rotate(90deg);
+      opacity: 1;
+    }
+  }
+  
+  .eternia-portal-btn {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.1rem;
+    padding: 0.95rem 2.35rem !important;
+    border-radius: 999px !important;
+    border: 1.5px solid rgba(232, 209, 155, 0.75) !important;
+    background: linear-gradient(135deg, #2b185c 0%, #4b237a 48%, #23144a 100%) !important;
+    color: #FFF5FF !important;
+    font-size: 1.02rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    animation: eterniaPortalPulse 3.2s ease-in-out infinite;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.32s ease,
+                background 0.32s ease !important;
+  }
+  
+  /* Reflejo de luz dorada que cruza el botón */
+  .eternia-portal-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 245, 255, 0.12) 45%,
+      rgba(232, 209, 155, 0.45) 50%,
+      transparent 100%
+    );
+    animation: eterniaShimmerSweep 4.2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  /* Halo interior superior */
+  .portal-btn-glow {
+    position: absolute;
+    inset: 1px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 50% 0%, rgba(243, 165, 213, 0.32), transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .portal-btn-content {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-shadow: 0 0 14px rgba(232, 209, 155, 0.65);
+  }
+  
+  .portal-star-left,
+  .portal-star-right {
+    color: #E8D19B;
+    font-size: 0.95rem;
+    display: inline-block;
+    animation: portalStarSpin 3.6s ease-in-out infinite;
+  }
+  
+  .portal-star-right {
+    animation-delay: 1.8s;
+  }
+  
+  .eternia-portal-btn:hover {
+    transform: translateY(-3px) scale(1.04) !important;
+    border-color: #FFF5FF !important;
+    background: linear-gradient(135deg, #3b207c 0%, #682e9e 50%, #341b6b 100%) !important;
+    box-shadow:
+      0 12px 34px rgba(168, 139, 255, 0.65),
+      0 0 55px rgba(232, 209, 155, 0.55),
+      inset 0 0 22px rgba(255, 245, 255, 0.3) !important;
+  }
+  
+  .eternia-portal-btn:active {
+    transform: translateY(0) scale(0.98) !important;
+  }

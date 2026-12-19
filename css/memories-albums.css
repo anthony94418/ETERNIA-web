@@ -1,0 +1,318 @@
+/* =========================================================
+   ETERNIA — Álbum de capítulos ("Nuestra historia")
+   Estética: biblioteca mágica + scrapbook cinematográfico
+   ========================================================= */
+
+   .em-shelf-wrap {
+    position: relative;
+    padding: 20px 14px 28px;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(242, 204, 102, 0.14), transparent 46%),
+      radial-gradient(circle at 85% 100%, rgba(255, 94, 149, 0.12), transparent 50%),
+      rgba(10, 11, 24, 0.72);
+    border: 1px solid rgba(212, 175, 55, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 238, 190, 0.08);
+  }
+  
+  .em-shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 24px 20px;
+    padding-bottom: 10px;
+  }
+  
+  /* Libro / álbum en la estantería */
+  .em-book-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 295px;
+    border-radius: 6px 16px 16px 6px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(212, 175, 55, 0.34);
+    border-left: 8px solid #8a6424;
+    background: linear-gradient(155deg, rgba(34, 24, 52, 0.96), rgba(14, 12, 26, 0.98));
+    box-shadow:
+      -4px 6px 18px rgba(0, 0, 0, 0.55),
+      0 12px 28px rgba(0, 0, 0, 0.42),
+      inset 4px 0 12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.32s ease,
+                border-color 0.32s ease;
+  }
+  
+  .em-book-card:hover {
+    transform: translateY(-8px) rotateY(-4deg);
+    border-color: rgba(242, 204, 102, 0.8);
+    box-shadow:
+      -8px 16px 32px rgba(0, 0, 0, 0.62),
+      0 0 24px rgba(242, 204, 102, 0.24),
+      inset 4px 0 12px rgba(0, 0, 0, 0.35);
+  }
+  
+  .em-book-cover {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px 16px 16px;
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+  }
+  
+  .em-book-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(9, 8, 18, 0.94) 10%,
+      rgba(16, 12, 28, 0.55) 55%,
+      rgba(16, 12, 28, 0.28) 100%
+    );
+    z-index: -1;
+  }
+  
+  .em-book-num {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: #fff2cc;
+    background: rgba(12, 10, 22, 0.72);
+    border: 1px solid rgba(242, 204, 102, 0.42);
+    backdrop-filter: blur(8px);
+  }
+  
+  .em-book-fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(10, 8, 20, 0.68);
+    color: #f4efe6;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 0.92rem;
+  }
+  
+  .em-book-fav.is-fav {
+    color: #f5c542;
+    border-color: rgba(245, 197, 66, 0.75);
+  }
+  
+  .em-book-title {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    color: #fff5da;
+    line-height: 1.25;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  }
+  
+  .em-book-desc {
+    margin: 0;
+    font-size: 0.8rem;
+    color: rgba(244, 239, 230, 0.76);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .em-book-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    font-size: 0.72rem;
+    color: rgba(244, 239, 230, 0.64);
+    background: rgba(8, 10, 22, 0.92);
+    border-top: 1px solid rgba(212, 175, 55, 0.16);
+  }
+  
+  /* Vista de lectura (Libro abierto + Scrapbook) */
+  .em-reader {
+    animation: emPanelFade 0.35s ease;
+  }
+  
+  .em-reader-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  
+  .em-reader-hero {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 36px 26px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(242, 204, 102, 0.36);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(242, 204, 102, 0.18), transparent 46%),
+      rgba(14, 12, 28, 0.92);
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+  }
+  
+  .em-reader-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(10, 9, 22, 0.9), rgba(20, 14, 34, 0.72));
+    z-index: -1;
+  }
+  
+  .em-reader-kicker {
+    display: inline-block;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #f2cc66;
+    margin-bottom: 8px;
+  }
+  
+  .em-reader-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    color: #fff6df;
+  }
+  
+  .em-reader-desc {
+    margin: 0 0 14px;
+    max-width: 680px;
+    color: rgba(244, 239, 230, 0.82);
+    line-height: 1.55;
+  }
+  
+  .em-reader-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  /* Scrapbook de entradas */
+  .em-scrapbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  
+  .em-polaroid {
+    position: relative;
+    padding: 12px 12px 16px;
+    border-radius: 14px;
+    background: linear-gradient(165deg, rgba(28, 22, 42, 0.94), rgba(14, 12, 26, 0.96));
+    border: 1px solid rgba(242, 204, 102, 0.25);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+    transition: transform 0.28s ease, border-color 0.28s ease;
+  }
+  
+  .em-polaroid:nth-child(odd) { transform: rotate(-0.6deg); }
+  .em-polaroid:nth-child(even) { transform: rotate(0.6deg); }
+  .em-polaroid:hover {
+    transform: rotate(0deg) translateY(-4px);
+    border-color: rgba(242, 204, 102, 0.65);
+  }
+  
+  .em-polaroid-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: #070912;
+    display: block;
+  }
+  
+  .em-polaroid-title {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    color: #fff3d1;
+  }
+  
+  .em-polaroid-story {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: rgba(244, 239, 230, 0.78);
+    white-space: pre-wrap;
+  }
+  
+  .em-polaroid-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    color: rgba(244, 239, 230, 0.58);
+  }
+  
+  /* Comentarios del capítulo */
+  .em-chapter-comments {
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(12, 14, 28, 0.76);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    margin-bottom: 20px;
+  }
+  
+  .em-comment-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  
+  .em-comment-form input {
+    flex: 1;
+  }
+  
+  .em-reader-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  /* Móvil */
+  @media (max-width: 780px) {
+    .em-shelf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .em-book-card {
+      min-height: 235px;
+      border-left-width: 6px;
+    }
+    .em-reader-hero {
+      padding: 22px 16px;
+    }
+    .em-scrapbook-grid {
+      grid-template-columns: 1fr;
+    }
+    .em-polaroid:nth-child(odd),
+    .em-polaroid:nth-child(even) {
+      transform: none;
+    }
+    .em-comment-form {
+      flex-direction: column;
+    }
+  }

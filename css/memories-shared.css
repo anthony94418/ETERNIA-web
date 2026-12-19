@@ -1,0 +1,626 @@
+/* ETERNIA 2.0 — Módulo de Recuerdos integrado en el escenario del mundo */
+.ms-world {
+    width: 100%;
+    min-height: calc(100vh - 90px);
+    display: flex;
+    flex-direction: column;
+    color: #f4efe6;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.12), transparent 42%),
+      radial-gradient(circle at 85% 90%, rgba(92, 68, 168, 0.18), transparent 48%),
+      rgba(6, 9, 20, 0.72);
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  
+  .ms-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+    background: rgba(10, 13, 27, 0.85);
+  }
+  
+  .ms-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .ms-brand-title {
+    margin: 0;
+    font-size: 1.18rem;
+    letter-spacing: 0.16em;
+    color: #f6e7be;
+    font-weight: 500;
+  }
+  
+  .ms-presence {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: rgba(244, 239, 230, 0.78);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  
+  .ms-presence-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6ed69b;
+    box-shadow: 0 0 8px rgba(110, 214, 155, 0.75);
+  }
+  
+  .ms-nav-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .ms-tab {
+    border: 0;
+    background: transparent;
+    color: rgba(244, 239, 230, 0.72);
+    padding: 7px 15px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .ms-tab.is-active {
+    background: rgba(212, 175, 55, 0.22);
+    color: #fff0c2;
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.48);
+  }
+  
+  .ms-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    background: rgba(212, 175, 55, 0.16);
+    color: #fff3cf;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  
+  .ms-btn:hover {
+    background: rgba(212, 175, 55, 0.28);
+    transform: translateY(-1px);
+  }
+  
+  .ms-btn-ghost {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f4efe6;
+  }
+  
+  .ms-btn-danger {
+    border-color: rgba(235, 95, 115, 0.45);
+    background: rgba(235, 95, 115, 0.16);
+    color: #ffd5dc;
+  }
+  
+  .ms-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(8, 11, 22, 0.55);
+  }
+  
+  .ms-input,
+  .ms-select,
+  .ms-textarea {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.26);
+    background: rgba(5, 8, 18, 0.88);
+    color: #f4efe6;
+    font-size: 0.88rem;
+    outline: none;
+  }
+  
+  .ms-input:focus,
+  .ms-select:focus,
+  .ms-textarea:focus {
+    border-color: rgba(228, 193, 90, 0.8);
+  }
+  
+  .ms-search {
+    flex: 1 1 200px;
+  }
+  
+  .ms-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 22px;
+  }
+  
+  .ms-view {
+    display: none;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  
+  .ms-view.is-active {
+    display: block;
+  }
+  
+  .ms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  
+  .ms-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: linear-gradient(165deg, rgba(18, 22, 42, 0.92), rgba(9, 12, 24, 0.96));
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+  }
+  
+  .ms-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(228, 193, 90, 0.55);
+  }
+  
+  .ms-card-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #070a14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .ms-card-media img,
+  .ms-card-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .ms-card-link-tile {
+    padding: 16px;
+    text-align: center;
+    color: #e4c15a;
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+  
+  .ms-card-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    background: rgba(6, 9, 20, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #f6e7be;
+  }
+  
+  .ms-fav-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(6, 9, 20, 0.72);
+    color: #f4efe6;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  
+  .ms-fav-btn.is-fav {
+    color: #f5c542;
+    border-color: rgba(245, 197, 66, 0.7);
+  }
+  
+  .ms-card-info {
+    padding: 12px 14px;
+  }
+  
+  .ms-card-title {
+    margin: 0 0 4px;
+    font-size: 0.96rem;
+    color: #f6e7be;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .ms-card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: rgba(244, 239, 230, 0.62);
+  }
+  
+  .ms-timeline {
+    position: relative;
+    padding-left: 24px;
+    border-left: 1px solid rgba(212, 175, 55, 0.32);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .ms-timeline-item {
+    position: relative;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    background: rgba(14, 18, 36, 0.85);
+    cursor: pointer;
+  }
+  
+  .ms-timeline-item::before {
+    content: '✦';
+    position: absolute;
+    left: -32px;
+    top: 16px;
+    color: #e4c15a;
+    background: #080b18;
+    padding: 2px;
+  }
+  
+  /* Modales (Formulario y Visor) */
+  .ms-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(4, 6, 14, 0.88);
+    backdrop-filter: blur(10px);
+  }
+  
+  .ms-modal.is-open {
+    display: flex;
+  }
+  
+  .ms-modal-card {
+    width: min(560px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: linear-gradient(160deg, rgba(16, 20, 39, 0.98), rgba(8, 10, 22, 0.99));
+    color: #f4efe6;
+  }
+  
+  .ms-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+  }
+  
+  .ms-viewer-card {
+    width: min(1040px, 100%);
+    max-height: 94vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: #0b0e1d;
+    color: #f4efe6;
+  }
+  
+  .ms-viewer-media {
+    position: relative;
+    min-height: 320px;
+    max-height: 82vh;
+    background: #04060d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .ms-viewer-media img,
+  .ms-viewer-media video {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+  }
+  
+  .ms-viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: rgba(6, 9, 20, 0.72);
+    color: #f6e7be;
+    cursor: pointer;
+  }
+  
+  .ms-viewer-nav.prev { left: 10px; }
+  .ms-viewer-nav.next { right: 10px; }
+  
+  .ms-viewer-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    overflow-y: auto;
+    max-height: 90vh;
+  }
+  
+  .ms-reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .ms-react-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f4efe6;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  
+  .ms-react-btn.is-active {
+    border-color: rgba(228, 193, 90, 0.7);
+    background: rgba(212, 175, 55, 0.2);
+  }
+  
+  .ms-comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  
+  .ms-comment {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.84rem;
+  }
+  
+  .ms-comment-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: rgba(244, 239, 230, 0.6);
+    margin-bottom: 3px;
+  }
+  
+  .ms-empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: rgba(244, 239, 230, 0.65);
+  }
+  
+  .ms-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1100;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: rgba(12, 16, 32, 0.96);
+    color: #f8e6ad;
+    font-size: 0.86rem;
+    display: none;
+  }
+  
+  .ms-toast.is-show {
+    display: block;
+  }
+  
+  @media (max-width: 780px) {
+    .ms-viewer-card {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+    .ms-viewer-media {
+      max-height: 48vh;
+    }
+    .ms-grid {
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .ms-header {
+      padding: 12px 14px;
+    }
+  }
+
+  /* =========================================================
+   ETERNIA — Expansión de Recuerdos (Hub: Historia, Buzón, Futuro)
+   ========================================================= */
+.em-hub-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 22px 0;
+    padding: 6px;
+    border-radius: 14px;
+    background: rgba(8, 11, 22, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .em-hub-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(244, 239, 230, 0.74);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  
+  .em-hub-tab:hover {
+    color: #fff3cf;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(212, 175, 55, 0.24);
+  }
+  
+  .em-hub-tab.is-active {
+    color: #120e1c;
+    font-weight: 600;
+    background: linear-gradient(135deg, #f2cc66 0%, #ff8cb4 100%);
+    box-shadow: 0 4px 16px rgba(242, 204, 102, 0.26);
+  }
+  
+  .em-hub-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: #ff5e95;
+    color: #fff;
+  }
+  
+  .em-hub-tab.is-active .em-hub-badge {
+    background: #120e1c;
+    color: #fff3cf;
+  }
+  
+  .em-hub-panel {
+    display: none;
+    padding: 20px 22px 32px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    animation: emPanelFade 0.3s ease;
+  }
+  
+  .em-hub-panel.is-active {
+    display: block;
+  }
+  
+  @keyframes emPanelFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .em-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .em-section-title {
+    margin: 0;
+    font-size: 1.45rem;
+    color: #f6e7be;
+    letter-spacing: 0.03em;
+  }
+  
+  .em-section-sub {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: rgba(244, 239, 230, 0.68);
+  }
+  
+  .em-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f2cc66, #ff7aa8);
+    color: #151020;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.2s ease;
+  }
+  
+  .em-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(242, 204, 102, 0.28);
+  }
+  
+  .em-empty-box {
+    padding: 36px 20px;
+    text-align: center;
+    border-radius: 16px;
+    background: rgba(12, 16, 32, 0.6);
+    border: 1px dashed rgba(212, 175, 55, 0.3);
+    color: rgba(244, 239, 230, 0.72);
+  }
+  
+  .em-gallery-hidden {
+    display: none !important;
+  }
+  
+  @media (max-width: 780px) {
+    .em-hub-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 10px 12px 0;
+      gap: 6px;
+    }
+    .em-hub-tab {
+      justify-content: center;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+    .em-hub-panel {
+      padding: 14px 12px 28px;
+    }
+  }

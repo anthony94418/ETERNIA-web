@@ -1,0 +1,166 @@
+/* ==========================================================================
+   ESTILOS GLOBALES Y FONDO CÓSMICO
+   ========================================================================== */
+   *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Lienzo de estrellas */
+  #cosmos-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  /* Nebulosas atmosféricas */
+  .nebula-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(168, 139, 255, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 82% 75%, rgba(243, 165, 213, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(141, 220, 255, 0.06) 0%, transparent 60%);
+  }
+  
+  #app-container {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    width: 100%;
+  }
+  
+  /* Sistema de Vistas */
+  .view {
+    width: 100%;
+    min-height: 100vh;
+    transition: var(--transition-cinematic);
+  }
+  
+  .hidden-view {
+    display: none;
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  
+  .active-view {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .hidden {
+    display: none !important;
+  }
+  
+  /* Botones Celestiales */
+  .btn-celestial {
+    background: linear-gradient(135deg, rgba(168, 139, 255, 0.2), rgba(243, 165, 213, 0.2));
+    border: 1px solid var(--glass-border-glow);
+    color: var(--color-white);
+    padding: 0.9rem 1.8rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+  
+  .btn-celestial:hover, .btn-celestial:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--color-gold);
+    box-shadow: var(--glow-purple);
+    outline: none;
+  }
+  
+  .btn-celestial.unlocked {
+    background: linear-gradient(135deg, rgba(232, 209, 155, 0.28), rgba(243, 165, 213, 0.28));
+    border-color: var(--color-gold);
+    box-shadow: var(--glow-gold);
+  }
+  
+  /* Modal Universal Glassmorphism */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8, 8, 23, 0.78);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    animation: fadeIn 0.35s ease forwards;
+  }
+  
+  .modal-glass {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(160deg, rgba(21, 16, 39, 0.92), rgba(12, 10, 28, 0.95));
+    border: 1px solid var(--glass-border-glow);
+    border-radius: 24px;
+    padding: 2.2rem 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), var(--glow-purple);
+    text-align: center;
+  }
+  
+  .modal-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: transparent;
+    border: none;
+    color: var(--color-white);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.25s;
+  }
+  
+  .modal-close-btn:hover {
+    opacity: 1;
+  }
+  
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+  }
+  
+  .modal-body {
+    font-size: 0.98rem;
+    color: rgba(255, 245, 255, 0.9);
+    margin-bottom: 1.5rem;
+  }
+  
+  .modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  

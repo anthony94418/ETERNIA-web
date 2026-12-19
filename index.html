@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ETERNIA — Un pequeño universo creado con cariño para alguien especial." />
+  <title>ETERNIA | Un universo para ti</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Montserrat y Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Hojas de estilo modulares -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/welcome.css" />
+  <link rel="stylesheet" href="css/universe.css" />
+  <link rel="stylesheet" href="css/worlds.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/memories-shared.css" />
+  <link rel="stylesheet" href="css/memories-albums.css">
+  <link rel="stylesheet" href="css/memories-mailbox.css">
+  <link rel="stylesheet" href="css/memories-future.css">
+</head>
+<body>
+
+  <!-- Lienzo espacial animado de fondo (persistente en todo el universo) -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-overlay" aria-hidden="true"></div>
+
+  <!-- Barra superior de navegación y progreso (visible tras cruzar el portal) -->
+  <header id="universe-hud" class="hud hidden" aria-label="Barra de estado del universo">
+    <div class="hud-left">
+      <button id="btn-back-map" class="hud-btn hidden" aria-label="Volver al mapa del universo">
+        <span class="icon">✦</span> Observatorio
+      </button>
+      <span class="hud-brand" id="hud-project-name">ETERNIA</span>
+    </div>
+
+    <div class="hud-center">
+      <div class="progress-wrapper" role="status" aria-live="polite">
+        <span id="progress-text" class="progress-text">Has descubierto 0 de 5 mundos</span>
+        <div class="progress-bar-bg">
+          <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="btn-audio" class="hud-btn icon-only" aria-label="Activar o desactivar sonido ambiental" title="Sonido ambiental">
+        <span id="audio-icon">🔇</span>
+      </button>
+      <button id="btn-reset" class="hud-btn icon-only" aria-label="Reiniciar progreso" title="Reiniciar viaje">
+        <span>↺</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app-container">
+    <!-- =========================================================
+         MÓDULO 01: EL DESPERTAR (Pantalla de Bienvenida)
+         ========================================================= -->
+    <section id="view-welcome" class="view active-view" aria-labelledby="welcome-title">
+      <div class="celestial-moon" aria-hidden="true"></div>
+
+      <div class="welcome-content">
+        <p class="welcome-dedication fade-seq-1">Para <span id="recipient-name-display">ti</span></p>
+        <h1 id="welcome-title" class="eternia-title fade-seq-2">ETERNIA</h1>
+        <p id="welcome-main-quote" class="main-quote fade-seq-3">
+          "Hay universos que se descubren... y otros que se sienten."
+        </p>
+        <p id="welcome-sub-quote" class="sub-quote fade-seq-4">
+          "Un pequeño universo, creado con cariño para alguien especial."
+        </p>
+
+        <!-- Portal Central Animado -->
+        <div class="portal-container fade-seq-5">
+          <div class="portal-ring ring-outer" aria-hidden="true"></div>
+          <div class="portal-ring ring-middle" aria-hidden="true"></div>
+          <div class="portal-ring ring-inner" aria-hidden="true"></div>
+          <div class="portal-core" aria-hidden="true"></div>
+
+          <button id="btn-enter-universe" class="btn-portal">
+            <span>Descubrir este universo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 02: OBSERVATORIO CELESTIAL (MAPA DEL UNIVERSO)
+         ========================================================= -->
+    <section id="view-map" class="view hidden-view" aria-labelledby="map-heading">
+      <!-- Atmósfera profunda del observatorio -->
+      <div class="observatory-sky-layer" aria-hidden="true">
+        <div class="observatory-nebula neb-violet"></div>
+        <div class="observatory-nebula neb-midnight"></div>
+        <div class="observatory-nebula neb-gold"></div>
+        <div class="observatory-astrolabe">
+          <span class="astro-ring astro-ring-1"></span>
+          <span class="astro-ring astro-ring-2"></span>
+          <span class="astro-ring astro-ring-3"></span>
+          <span class="astro-axis axis-h"></span>
+          <span class="astro-axis axis-v"></span>
+        </div>
+        <div class="observatory-stars" id="observatory-stars"></div>
+        <div class="observatory-dust" id="observatory-dust"></div>
+      </div>
+
+      <div class="observatory-shell">
+        <!-- Encabezado Principal Compacto y Equilibrado -->
+        <header class="map-header observatory-header">
+          <div class="observatory-kicker">
+            <span class="kicker-ornament" aria-hidden="true">✦</span>
+            <span class="kicker-brand">ETERNIA</span>
+            <span class="kicker-sep" aria-hidden="true">·</span>
+            <span class="kicker-sub">Observatorio Celestial</span>
+            <span class="kicker-ornament" aria-hidden="true">✦</span>
+          </div>
+          <h2 id="map-heading" class="section-title">Constelación de Mundos</h2>
+          <p class="section-subtitle">Cinco mundos. Cinco historias. Un universo por descubrir.</p>
+        </header>
+
+        <!-- Panel de Telemetría y Sistema de Exploración -->
+        <aside class="exploration-telemetry" aria-label="Progreso de exploración del universo">
+          <div class="telemetry-metrics">
+            <div class="telemetry-stat">
+              <span class="telemetry-value" id="obs-discovered-count">0</span>
+              <span class="telemetry-label">Mundos descubiertos</span>
+            </div>
+            <div class="telemetry-divider" aria-hidden="true"></div>
+            <div class="telemetry-stat">
+              <span class="telemetry-value" id="obs-pending-count">5</span>
+              <span class="telemetry-label">Mundos pendientes</span>
+            </div>
+            <div class="telemetry-divider" aria-hidden="true"></div>
+            <div class="telemetry-stat highlight-gold">
+              <span class="telemetry-value" id="obs-progress-percent">0%</span>
+              <span class="telemetry-label">Exploración total</span>
+            </div>
+          </div>
+
+          <div class="telemetry-bar-group">
+            <div class="telemetry-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="obs-progressbar">
+              <div class="telemetry-bar-fill" id="obs-progress-fill" style="width: 0%;">
+                <span class="telemetry-bar-spark" aria-hidden="true"></span>
+              </div>
+            </div>
+            <p class="telemetry-hint" id="obs-telemetry-hint">Selecciona un astro para iniciar tu travesía estelar</p>
+          </div>
+        </aside>
+
+        <!-- Mapa Celestial Interactivo de los 5 Mundos -->
+        <div class="celestial-constellation-stage" id="celestial-constellation-stage">
+          <!-- Caminos de luz y líneas orbitales conectoras -->
+          <svg class="constellation-paths-svg" id="constellation-paths-svg" viewBox="0 0 1200 660" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="eterniaLightPath" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8DDCFF" stop-opacity="0.2" />
+                <stop offset="50%" stop-color="#E8D19B" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#A88BFF" stop-opacity="0.25" />
+              </linearGradient>
+              <filter id="constellationGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Órbita elíptica de fondo -->
+            <ellipse cx="600" cy="330" rx="455" ry="225" class="orbit-guide-ellipse" />
+            <ellipse cx="600" cy="330" rx="315" ry="150" class="orbit-guide-ellipse inner" />
+
+            <!-- Caminos de luz entre los 5 mundos -->
+            <path d="M 210 175 Q 395 75 600 130" class="star-link-path" data-link="galaxy-garden" />
+            <path d="M 600 130 Q 815 75 990 175" class="star-link-path" data-link="garden-memories" />
+            <path d="M 210 175 Q 245 375 365 505" class="star-link-path" data-link="galaxy-mysteries" />
+            <path d="M 990 175 Q 955 375 835 505" class="star-link-path" data-link="memories-constellations" />
+            <path d="M 365 505 Q 600 590 835 505" class="star-link-path" data-link="mysteries-constellations" />
+            <path d="M 600 130 L 365 505" class="star-link-path subtle" />
+            <path d="M 600 130 L 835 505" class="star-link-path subtle" />
+          </svg>
+
+          <!-- Contenedor de Nodos Estelares (conserva #worlds-grid y .world-card[data-world]) -->
+          <div class="worlds-grid celestial-nodes-map" id="worlds-grid">
+            <!-- MUNDO 1: GALAXIA -->
+            <article class="world-card world-node node-galaxy" data-world="galaxy" tabindex="0" role="button" aria-label="Explorar mundo Galaxia">
+              <div class="node-discovery-burst" aria-hidden="true"></div>
+              <div class="world-orb orb-galaxy" aria-hidden="true">
+                <span class="orb-aura"></span>
+                <span class="planet-sphere"></span>
+                <span class="planet-ring ring-main"></span>
+                <span class="planet-ring ring-secondary"></span>
+                <span class="planet-moon"></span>
+              </div>
+              <div class="world-info">
+                <div class="world-meta-row">
+                  <span class="world-roman">I</span>
+                  <span class="world-tag" id="status-galaxy">Por descubrir</span>
+                </div>
+                <h3>Galaxia</h3>
+                <p>Planetas luminosos y órbitas donde gravitan pensamientos eternos.</p>
+                <span class="world-enter-cue">Explorar órbita <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <!-- MUNDO 2: JARDÍN ETERNO -->
+            <article class="world-card world-node node-garden" data-world="garden" tabindex="0" role="button" aria-label="Explorar mundo Jardín Eterno">
+              <div class="node-discovery-burst" aria-hidden="true"></div>
+              <div class="world-orb orb-garden" aria-hidden="true">
+                <span class="orb-aura"></span>
+                <div class="celestial-lotus">
+                  <span class="petal p1"></span>
+                  <span class="petal p2"></span>
+                  <span class="petal p3"></span>
+                  <span class="petal p4"></span>
+                  <span class="petal p5"></span>
+                  <span class="petal p6"></span>
+                  <span class="flower-core"></span>
+                </div>
+                <span class="garden-spores"></span>
+              </div>
+              <div class="world-info">
+                <div class="world-meta-row">
+                  <span class="world-roman">II</span>
+                  <span class="world-tag" id="status-garden">Por descubrir</span>
+                </div>
+                <h3>Jardín Eterno</h3>
+                <p>Un santuario nocturno donde cada flor florece al sentir tu luz.</p>
+                <span class="world-enter-cue">Cruzar sendero <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <!-- MUNDO 3: RECUERDOS -->
+            <article class="world-card world-node node-memories" data-world="memories" tabindex="0" role="button" aria-label="Explorar mundo Recuerdos">
+              <div class="node-discovery-burst" aria-hidden="true"></div>
+              <div class="world-orb orb-memories" aria-hidden="true">
+                <span class="orb-aura"></span>
+                <div class="memory-relic">
+                  <span class="crystal-prism outer"></span>
+                  <span class="crystal-prism inner"></span>
+                  <span class="crystal-spark">✦</span>
+                </div>
+              </div>
+              <div class="world-info">
+                <div class="world-meta-row">
+                  <span class="world-roman">III</span>
+                  <span class="world-tag" id="status-memories">Por descubrir</span>
+                </div>
+                <h3>Recuerdos</h3>
+                <p>Un museo celestial de instantes dorados, ecos y memorias vivas.</p>
+                <span class="world-enter-cue">Abrir relicario <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <!-- MUNDO 4: MISTERIOS -->
+            <article class="world-card world-node node-mysteries" data-world="mysteries" tabindex="0" role="button" aria-label="Explorar mundo Misterios">
+              <div class="node-discovery-burst" aria-hidden="true"></div>
+              <div class="world-orb orb-mysteries" aria-hidden="true">
+                <span class="orb-aura"></span>
+                <div class="arcane-portal">
+                  <span class="rune-ring"></span>
+                  <span class="rune-glyphs">✧ ✦ ✧</span>
+                  <span class="rune-core">◈</span>
+                </div>
+              </div>
+              <div class="world-info">
+                <div class="world-meta-row">
+                  <span class="world-roman">IV</span>
+                  <span class="world-tag" id="status-mysteries">Por descubrir</span>
+                </div>
+                <h3>Misterios</h3>
+                <p>Un portal arcano custodiado por símbolos luminosos y llaves ocultas.</p>
+                <span class="world-enter-cue">Descifrar enigma <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <!-- MUNDO 5: CIELO DE CONSTELACIONES -->
+            <article class="world-card world-node node-constellations" data-world="constellations" tabindex="0" role="button" aria-label="Explorar mundo Cielo de Constelaciones">
+              <div class="node-discovery-burst" aria-hidden="true"></div>
+              <div class="world-orb orb-constellations" aria-hidden="true">
+                <span class="orb-aura"></span>
+                <svg class="mini-constellation-svg" viewBox="0 0 100 100">
+                  <polyline points="20,65 42,32 68,45 82,22" fill="none" stroke="rgba(141,220,255,0.75)" stroke-width="1.6" />
+                  <polyline points="42,32 54,74 82,22" fill="none" stroke="rgba(255,245,255,0.45)" stroke-width="1.2" stroke-dasharray="2 2" />
+                  <circle cx="20" cy="65" r="3.5" fill="#FFF5FF" />
+                  <circle cx="42" cy="32" r="4.5" fill="#8DDCFF" />
+                  <circle cx="68" cy="45" r="3.5" fill="#E8D19B" />
+                  <circle cx="82" cy="22" r="4.8" fill="#FFF5FF" />
+                  <circle cx="54" cy="74" r="3.2" fill="#8DDCFF" />
+                </svg>
+              </div>
+              <div class="world-info">
+                <div class="world-meta-row">
+                  <span class="world-roman">V</span>
+                  <span class="world-tag" id="status-constellations">Por descubrir</span>
+                </div>
+                <h3>Cielo de Constelaciones</h3>
+                <p>Estrellas entrelazadas sobre nebulosas plateadas que trazan un destino.</p>
+                <span class="world-enter-cue">Unir estrellas <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Reliquia Celestial: Acceso Especial a la Carta Final -->
+        <div class="final-letter-banner final-relic-sanctuary" id="final-relic-sanctuary">
+          <div class="relic-portal-halo" aria-hidden="true"></div>
+          <div class="relic-rings" aria-hidden="true">
+            <span class="relic-ring r1"></span>
+            <span class="relic-ring r2"></span>
+          </div>
+
+          <div class="relic-content">
+            <span class="relic-eyebrow" id="relic-status-eyebrow">Santuario Central · Reliquia Sellada</span>
+            <h3 class="relic-title">El Corazón de Eternia</h3>
+            <p class="relic-description" id="relic-description">
+              Recorre los cinco mundos para despertar la resonancia completa de esta reliquia celestial.
+            </p>
+
+            <button id="btn-open-final-stage" class="btn-celestial btn-relic-portal" type="button">
+              <span class="relic-sigil" aria-hidden="true">✉</span>
+              <span id="final-btn-label">Carta Final (Explora los mundos para revelarla)</span>
+              <span class="relic-arrow" aria-hidden="true">✦</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTENEDOR DE MUNDOS
+         ========================================================= -->
+    <section id="view-world-stage" class="view hidden-view" aria-live="polite">
+      <div id="world-stage-content" class="stage-container">
+        <!-- El contenido dinámico de cada mundo se cargará aquí -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Universal para Confirmaciones / Mensajes -->
+  <div id="universal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-glass">
+      <button id="modal-close" class="modal-close-btn" aria-label="Cerrar ventana">✕</button>
+      <h3 id="modal-title" class="modal-title">Título</h3>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Pon esto dentro de tu etiqueta <body> -->
+<audio id="musicaFondo" loop>
+  <source src="" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("musicaFondo");
+  audio.volume = 0.2; // Volumen al 20%
+
+  // Inicia la música al primer clic del usuario en la página
+  document.addEventListener("click", () => {
+    audio.play();
+  }, { once: true });
+</script>
+
+<!-- Scripts modulares -->
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/galaxy.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/memories.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/eternia-magic.js"></script>
+<script src="js/memories-hub.js"></script>
+<script src="js/memories-albums.js"></script>
+<script src="js/memories-mailbox.js"></script>
+<script src="js/memories-future.js"></script>
+<script src="js/mysteries.js"></script>
+<script src="js/constellations.js"></script>
+<script src="js/final-letter.js"></script>
+<!-- Supabase y Autenticación (Etapa 1) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config-public.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/app.js"></script>
+<script src="js/lobby-magic.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* ==========================================================================
+   VARIABLES DE IDENTIDAD VISUAL — PROYECTO ETERNIA
+   ========================================================================== */
+   :root {
+    /* Paleta oficial y tonos profundos del Observatorio Celestial */
+    --bg-primary: #060714;
+    --bg-secondary: #120e26;
+    --bg-midnight: #0b1128;
+    --color-purple: #A88BFF;
+    --color-pink: #F3A5D5;
+    --color-white: #FFF5FF;
+    --color-blue: #8DDCFF;
+    --color-gold: #E8D19B;
+    --color-gold-bright: #FFE8B3;
+    --color-emerald-soft: #7EE8B8;
+  
+    /* Superficies Glassmorphism */
+    --glass-bg: rgba(16, 14, 36, 0.64);
+    --glass-bg-hover: rgba(28, 22, 58, 0.84);
+    --glass-border: rgba(255, 245, 255, 0.14);
+    --glass-border-glow: rgba(168, 139, 255, 0.45);
+  
+    /* Tipografías */
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-handwriting: 'Dancing Script', cursive;
+  
+    /* Sombras y Resplandores */
+    --glow-purple: 0 0 28px rgba(168, 139, 255, 0.48);
+    --glow-pink: 0 0 26px rgba(243, 165, 213, 0.42);
+    --glow-gold: 0 0 26px rgba(232, 209, 155, 0.52);
+    --glow-blue: 0 0 26px rgba(141, 220, 255, 0.48);
+  
+    /* Transiciones */
+    --transition-smooth: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-cinematic: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
